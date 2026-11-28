@@ -143,9 +143,27 @@
       </div>
       <div class="field-grid" id="issueFieldGrid"></div>
       <div class="modal-body" id="modalBody"></div>
+      <div id="issueEditPanel" style="display:none;flex-direction:column;gap:10px;">
+        <div class="field-box">
+          <label>Card Title</label>
+          <input id="editIssueTitleInput" class="form-input" maxlength="500" />
+        </div>
+        <div class="field-box">
+          <label>Description &amp; Checklist (Markdown)</label>
+          <textarea id="editIssueBodyInput" class="form-textarea" style="min-height:180px;font-family:'JetBrains Mono',monospace;font-size:12px;"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn" id="cancelIssueEditBtn" type="button">Cancel</button>
+          <button class="btn btn-mint" id="saveIssueEditBtn" type="button">Save Card Changes</button>
+        </div>
+      </div>
       <div class="modal-footer">
         <span class="issue-num" id="issueChecklistHint">Changes sync in real time across all invited team members.</span>
-        <a id="modalGithubLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open on GitHub &#x2197;</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn" id="editIssueToggleBtn" type="button" style="display:none;">Edit Title / Body</button>
+          <button class="btn btn-danger" id="deleteIssueBtn" type="button" style="display:none;">Delete Card</button>
+          <a id="modalGithubLink" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open on GitHub &#x2197;</a>
+        </div>
       </div>
     </div>
   </div>
@@ -166,13 +184,34 @@
       </div>
       <div class="modal-body" id="assetBlueprintWrap" style="display:none;"></div>
       <div class="field-grid" id="assetFieldGrid"></div>
+      <div class="field-grid" id="assetEditMetaGrid">
+        <div class="field-box">
+          <label>Asset Name</label>
+          <input id="assetNameInput" class="form-input" maxlength="300" />
+        </div>
+        <div class="field-box">
+          <label>Category</label>
+          <input id="assetCategoryInput" class="form-input" maxlength="120" />
+        </div>
+        <div class="field-box">
+          <label>Target Studio Path</label>
+          <input id="assetTargetPathInput" class="form-input" maxlength="500" placeholder="Workspace/..." />
+        </div>
+        <div class="field-box">
+          <label>Disk Path</label>
+          <input id="assetDiskPathInput" class="form-input" maxlength="500" placeholder="assets/models/..." />
+        </div>
+      </div>
       <div class="field-box">
         <label>Audit Notes &amp; Next Action</label>
         <textarea id="assetNotesInput" class="form-textarea"></textarea>
       </div>
       <div class="modal-footer">
         <span class="mono-path" id="assetPathsInfo"></span>
-        <button class="btn btn-primary" id="saveAssetBtn">Save Asset Notes</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-danger" id="deleteAssetBtn" type="button" style="display:none;">Delete Asset</button>
+          <button class="btn btn-primary" id="saveAssetBtn" type="button">Save Asset Changes</button>
+        </div>
       </div>
     </div>
   </div>

@@ -270,38 +270,84 @@ function startRealtimeListeners() {
 async function patchItemInCloud(item, patch) {
   if (!canEditBoard()) {
     showToast("Viewer role is read-only.");
-    return;
+    return false;
   }
   const docId = item._docId || docIdForItem(item);
-  Object.assign(item, patch);
+  const payload = {
+    ...patch,
+    updatedAt: new Date().toISOString(),
+    ...(currentUser?.uid ? { updatedBy: currentUser.uid } : {}),
+    ...(currentUser?.email ? { updatedByEmail: currentUser.email } : {})
+  };
+  Object.assign(item, payload);
   renderAll();
   try {
-    await setDoc(doc(db, "workspaces", WORKSPACE_ID, "items", docId), {
-      ...patch,
-      updatedAt: new Date().toISOString()
-    }, { merge: true });
+    await setDoc(doc(db, "workspaces", WORKSPACE_ID, "items", docId), payload, { merge: true });
     showToast("Saved to Velumix Cloud");
+    return true;
   } catch (err) {
     showToast(`Save failed: ${err.message}`);
+    return false;
+  }
+}
+
+async function deleteItemInCloud(item) {
+  if (!canEditBoard()) {
+    showToast("Viewer role is read-only.");
+    return false;
+  }
+  const docId = item._docId || docIdForItem(item);
+  try {
+    await deleteDoc(doc(db, "workspaces", WORKSPACE_ID, "items", docId));
+    itemsMap.delete(docId);
+    renderAll();
+    showToast(`Deleted card "${item.title}"`);
+    return true;
+  } catch (err) {
+    showToast(`Delete failed: ${err.message}`);
+    return false;
   }
 }
 
 async function patchAssetInCloud(asset, patch) {
   if (!canEditBoard()) {
     showToast("Viewer role is read-only.");
-    return;
+    return false;
   }
   const docId = asset._docId || asset.id;
-  Object.assign(asset, patch);
+  const payload = {
+    ...patch,
+    updatedAt: new Date().toISOString(),
+    ...(currentUser?.uid ? { updatedBy: currentUser.uid } : {}),
+    ...(currentUser?.email ? { updatedByEmail: currentUser.email } : {})
+  };
+  Object.assign(asset, payload);
   renderAll();
   try {
-    await setDoc(doc(db, "workspaces", WORKSPACE_ID, "assets", docId), {
-      ...patch,
-      updatedAt: new Date().toISOString()
-    }, { merge: true });
+    await setDoc(doc(db, "workspaces", WORKSPACE_ID, "assets", docId), payload, { merge: true });
     showToast(`Updated ${asset.name}`);
+    return true;
   } catch (err) {
     showToast(`Save failed: ${err.message}`);
+    return false;
+  }
+}
+
+async function deleteAssetInCloud(asset) {
+  if (!canEditBoard()) {
+    showToast("Viewer role is read-only.");
+    return false;
+  }
+  const docId = asset._docId || asset.id;
+  try {
+    await deleteDoc(doc(db, "workspaces", WORKSPACE_ID, "assets", docId));
+    assetsMap.delete(docId);
+    renderAll();
+    showToast(`Deleted asset "${asset.name}"`);
+    return true;
+  } catch (err) {
+    showToast(`Delete failed: ${err.message}`);
+    return false;
   }
 }
 
@@ -884,6 +930,13 @@ function openIssueModal(item) {
   }
 
   renderInteractiveBody(document.getElementById("modalBody"), item);
+  const editable = canEditBoard();
+  document.getElementById("modalBody").style.display = "block";
+  document.getElementById("issueEditPanel").style.display = "none";
+  document.getElementById("editIssueToggleBtn").style.display = editable ? "inline-flex" : "none";
+  document.getElementById("deleteIssueBtn").style.display = editable ? "inline-flex" : "none";
+  document.getElementById("editIssueTitleInput").value = item.title || "";
+  document.getElementById("editIssueBodyInput").value = item.body || "";
   document.getElementById("issueModalBackdrop").classList.add("open");
 }
 
@@ -891,10 +944,20 @@ function openAssetModal(asset) {
   activeAsset = asset;
   document.getElementById("assetModalMeta").textContent = `${asset.game} · ${asset.category}`;
   document.getElementById("assetModalTitle").textContent = asset.name;
+  const editable = canEditBoard();
+  const nameEl = document.getElementById("assetNameInput");
+  const catEl = document.getElementById("assetCategoryInput");
+  const targetEl = document.getElementById("assetTargetPathInput");
+  const diskEl = document.getElementById("assetDiskPathInput");
   const notesEl = document.getElementById("assetNotesInput");
+  nameEl.value = asset.name || "";
+  catEl.value = asset.category || "";
+  targetEl.value = asset.targetPath || "";
+  diskEl.value = asset.diskPath || "";
   notesEl.value = asset.notes || "";
-  notesEl.disabled = !canEditBoard();
-  document.getElementById("saveAssetBtn").style.display = canEditBoard() ? "inline-flex" : "none";
+  [nameEl, catEl, targetEl, diskEl, notesEl].forEach((el) => { el.disabled = !editable; });
+  document.getElementById("saveAssetBtn").style.display = editable ? "inline-flex" : "none";
+  document.getElementById("deleteAssetBtn").style.display = editable ? "inline-flex" : "none";
   document.getElementById("assetPathsInfo").textContent =
     `Studio: ${asset.targetPath || "TBD"}${asset.diskPath ? `  |  Disk: ${asset.diskPath}` : ""}`;
 
@@ -1153,9 +1216,86 @@ function wireUiEvents() {
     document.getElementById(id).addEventListener("change", renderAll);
   });
 
-  document.getElementById("saveAssetBtn").addEventListener("click", () => {
-    if (!activeAsset) return;
-    patchAssetInCloud(activeAsset, { notes: document.getElementById("assetNotesInput").value });
+  document.getElementById("editIssueToggleBtn").addEventListener("click", () => {
+    if (!activeIssue || !canEditBoard()) return;
+    const panel = document.getElementById("issueEditPanel");
+    const bodyEl = document.getElementById("modalBody");
+    const opening = panel.style.display === "none";
+    if (opening) {
+      document.getElementById("editIssueTitleInput").value = activeIssue.title || "";
+      document.getElementById("editIssueBodyInput").value = activeIssue.body || "";
+      bodyEl.style.display = "none";
+      panel.style.display = "flex";
+    } else {
+      panel.style.display = "none";
+      bodyEl.style.display = "block";
+    }
+  });
+
+  document.getElementById("cancelIssueEditBtn").addEventListener("click", () => {
+    document.getElementById("issueEditPanel").style.display = "none";
+    document.getElementById("modalBody").style.display = "block";
+  });
+
+  document.getElementById("saveIssueEditBtn").addEventListener("click", async () => {
+    if (!activeIssue || !canEditBoard()) return;
+    const nextTitle = document.getElementById("editIssueTitleInput").value.trim();
+    const nextBody = document.getElementById("editIssueBodyInput").value;
+    if (!nextTitle) {
+      showToast("Card title cannot be empty.");
+      return;
+    }
+    const ok = await patchItemInCloud(activeIssue, { title: nextTitle, body: nextBody });
+    if (ok) {
+      document.getElementById("modalTitle").textContent = nextTitle;
+      renderInteractiveBody(document.getElementById("modalBody"), activeIssue);
+      document.getElementById("issueEditPanel").style.display = "none";
+      document.getElementById("modalBody").style.display = "block";
+    }
+  });
+
+  document.getElementById("deleteIssueBtn").addEventListener("click", async () => {
+    if (!activeIssue || !canEditBoard()) return;
+    const label = `#${activeIssue.number || "CARD"} — ${activeIssue.title}`;
+    if (!window.confirm(`Permanently delete Kanban card:\n${label}?`)) return;
+    const ok = await deleteItemInCloud(activeIssue);
+    if (ok) {
+      activeIssue = null;
+      document.getElementById("issueModalBackdrop").classList.remove("open");
+    }
+  });
+
+  document.getElementById("saveAssetBtn").addEventListener("click", async () => {
+    if (!activeAsset || !canEditBoard()) return;
+    const name = document.getElementById("assetNameInput").value.trim();
+    if (!name) {
+      showToast("Asset name cannot be empty.");
+      return;
+    }
+    const patch = {
+      name,
+      category: document.getElementById("assetCategoryInput").value.trim() || activeAsset.category || "Props & Street",
+      targetPath: document.getElementById("assetTargetPathInput").value.trim(),
+      diskPath: document.getElementById("assetDiskPathInput").value.trim(),
+      notes: document.getElementById("assetNotesInput").value
+    };
+    const ok = await patchAssetInCloud(activeAsset, patch);
+    if (ok) {
+      document.getElementById("assetModalTitle").textContent = patch.name;
+      document.getElementById("assetModalMeta").textContent = `${activeAsset.game} · ${patch.category}`;
+      document.getElementById("assetPathsInfo").textContent =
+        `Studio: ${patch.targetPath || "TBD"}${patch.diskPath ? `  |  Disk: ${patch.diskPath}` : ""}`;
+    }
+  });
+
+  document.getElementById("deleteAssetBtn").addEventListener("click", async () => {
+    if (!activeAsset || !canEditBoard()) return;
+    if (!window.confirm(`Permanently delete 3D asset entry:\n${activeAsset.name} (${activeAsset._docId})?`)) return;
+    const ok = await deleteAssetInCloud(activeAsset);
+    if (ok) {
+      activeAsset = null;
+      document.getElementById("assetModalBackdrop").classList.remove("open");
+    }
   });
 
   document.getElementById("newCardBtn").addEventListener("click", () => {
@@ -1231,21 +1371,26 @@ function wireUiEvents() {
     const cliUrl = new URL("./kanban-ai.mjs", window.location.href).toString();
     const unbuilt = sortedAssets().filter((a) => a.designSpec && a.stage === "Designed in Kanban").map((a) => a.designSpec.slug);
     const promptText = [
-      "You have live CLI access to our Velumix Studio Kanban & Miami 3D Asset Blueprints.",
+      "You have live CLI access to our Velumix Studio Kanban & 3D Asset Hub (https://velumix.github.io/suncity-kanban/).",
+      "Follow the `velumix-kanban` skill (`.agents/skills/velumix-kanban/SKILL.md`) whenever inspecting, editing, moving, or deleting cards/assets.",
       "",
-      "1. Download the zero-dependency Node 20+ CLI into the workspace:",
+      "1. Download the zero-dependency Node 20+ CLI (or use `.agents/skills/velumix-kanban/scripts/kanban-ai.mjs`):",
       `   curl -fsSL "${cliUrl}" -o kanban-ai.mjs`,
-      "2. Make sure `.kanban-ai.json` is saved in the current directory (or `~/.kanban-ai.json`) and listed in `.gitignore`.",
-      "3. Use these commands to inspect blueprints, claim tasks, and update stages in real time:",
+      "2. Save `.kanban-ai.json` in the workspace root (or `~/.kanban-ai.json`) and NEVER commit it to Git.",
+      "3. Verify your session and live role first:",
+      "   node kanban-ai.mjs whoami",
+      "4. Core guardrailed commands (NEVER invent custom statuses/stages or bypass the CLI):",
       "   node kanban-ai.mjs status",
       "   node kanban-ai.mjs list-cards --status \"Ready\"",
       "   node kanban-ai.mjs get-card 38",
-      "   node kanban-ai.mjs list-designs --stage \"Designed in Kanban\"",
-      "   node kanban-ai.mjs get-design coastal_trauma_hospital",
       "   node kanban-ai.mjs move-card 38 \"In Progress\"",
-      "   node kanban-ai.mjs update-design <slug> --stage \"Baked & QA Pass\" --notes \"0E/0W QA Pass\"",
-      "   node kanban-ai.mjs upsert-design --file <design-entry.json>",
+      "   node kanban-ai.mjs update-card 38 --check 0 --append-body \"- [x] Verified in Studio\"",
       "   node kanban-ai.mjs create-card --title \"...\" --area \"Miami Architecture\" --priority \"P1 High\"",
+      "   node kanban-ai.mjs delete-card <id> --confirm",
+      "   node kanban-ai.mjs list-assets --stage \"Modeled on Disk\"",
+      "   node kanban-ai.mjs get-asset coastal_trauma_hospital",
+      "   node kanban-ai.mjs update-asset <slug> --stage \"Baked & QA Pass\" --notes \"0E/0W QA Pass\"",
+      "   node kanban-ai.mjs delete-asset <slug> --confirm",
       "",
       `Remaining unbuilt Miami Building Blueprints (${unbuilt.length}): ${unbuilt.join(", ") || "none"}`
     ].join("\n");
