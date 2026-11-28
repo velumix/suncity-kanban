@@ -1,0 +1,2297 @@
+{
+  "stages": [
+    {
+      "id": "Missing / Unbuilt",
+      "label": "Missing / Unbuilt",
+      "accent": "#ff453a",
+      "description": "Defined in code or GDD; needs CAD/Blender modeling or icon render"
+    },
+    {
+      "id": "Designed in Kanban",
+      "label": "Designed in Kanban",
+      "accent": "#ff6b9d",
+      "description": "Full Miami architectural spec & asset_spec.json authored; ready for Velum Forge 2K render"
+    },
+    {
+      "id": "Modeled on Disk",
+      "label": "Modeled on Disk",
+      "accent": "#ff9f0a",
+      "description": "Base .blend/.fbx/.glb exists on disk; needs 2K PBR bake, variants, or QA"
+    },
+    {
+      "id": "Baked & QA Pass",
+      "label": "Baked & QA Pass",
+      "accent": "#00d4f0",
+      "description": "2K Cycles PBR + variants + LODs complete on disk; ready to import into Studio"
+    },
+    {
+      "id": "Imported in Studio",
+      "label": "Imported in Studio",
+      "accent": "#bf5af2",
+      "description": "In Studio DataModel, but needs tags, Registry spec, textures, or bug fix"
+    },
+    {
+      "id": "Wired & Shipped",
+      "label": "Wired & Shipped",
+      "accent": "#30d69c",
+      "description": "Fully imported, rigged, tagged, and live in gameplay"
+    }
+  ],
+  "assets": [
+    {
+      "id": "arch_miami_vice_customs_garage",
+      "name": "Vice Customs 3-Bay Art Deco Tuning Garage",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.SunCityJobHubs.MechanicDepot",
+      "diskPath": "assets/models/vice_customs_garage/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://108134051307477 v2 -> Workspace.SunCityJobHubs.MechanicDepot] 90,020 tris / 17 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/vice_customs_garage/renders/hero_exterior.png",
+        "/repo-assets/models/vice_customs_garage/renders/qa_4view.png",
+        "/repo-assets/models/vice_customs_garage/renders/variants_lineup.png",
+        "/repo-assets/models/vice_customs_garage/renders/baked_closeup.png",
+        "/repo-assets/models/vice_customs_garage/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/vice_customs_garage/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "vice_customs_garage",
+        "name": "Vice Customs 3-Bay Art Deco Tuning Garage",
+        "district": "Ocean Drive",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.SunCityJobHubs.MechanicDepot",
+        "style": "Tropical Art Deco industrial with stepped parapet and porthole windows",
+        "dimensions_m": {
+          "length": 24,
+          "width": 16,
+          "height": 8
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 90020,
+        "palette": [
+          {
+            "name": "Seafoam Stucco",
+            "hex": "#9FE2C8"
+          },
+          {
+            "name": "Flamingo Pink",
+            "hex": "#F48FB1"
+          },
+          {
+            "name": "Chrome Trim",
+            "hex": "#C9CED6"
+          },
+          {
+            "name": "Asphalt Gray",
+            "hex": "#3A3D42"
+          }
+        ],
+        "key_features": [
+          "Three roll-up bay doors with ribbed deco surrounds",
+          "Stepped ziggurat parapet with neon VICE CUSTOMS sign",
+          "Hydraulic lift pads and paint booth in bay 3",
+          "Mezzanine office with porthole windows overlooking the bays"
+        ],
+        "variants": [
+          {
+            "id": "day",
+            "label": "Daylight Pastel",
+            "summary": "Sun-bleached pastels, doors open, signage unlit"
+          },
+          {
+            "id": "night",
+            "label": "Neon Night",
+            "summary": "Pink and cyan neon tubes lit, bay floodlights on"
+          },
+          {
+            "id": "closed",
+            "label": "After Hours",
+            "summary": "Doors down, security shutters and a single sodium lamp"
+          },
+          {
+            "id": "event",
+            "label": "Car Meet",
+            "summary": "Bunting, cone lines and a DJ table in the forecourt"
+          }
+        ],
+        "cad_hardware": [
+          "Roll-up door track and spring housing",
+          "Two-post hydraulic lift column",
+          "Wall-mounted air compressor reel"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_south_beach_lifeguard_tower",
+      "name": "South Beach Pastel Art Deco Lifeguard Stand",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SouthBeachLifeguardTower",
+      "diskPath": "assets/models/south_beach_lifeguard_tower/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://114566645817051 v2 -> Workspace.Map.Buildings.MiamiLandmarks.SouthBeachLifeguardTower] 72,318 tris / 12 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/south_beach_lifeguard_tower/renders/hero_exterior.png",
+        "/repo-assets/models/south_beach_lifeguard_tower/renders/qa_4view.png",
+        "/repo-assets/models/south_beach_lifeguard_tower/renders/variants_lineup.png",
+        "/repo-assets/models/south_beach_lifeguard_tower/renders/baked_closeup.png",
+        "/repo-assets/models/south_beach_lifeguard_tower/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/south_beach_lifeguard_tower/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "south_beach_lifeguard_tower",
+        "name": "South Beach Pastel Art Deco Lifeguard Stand",
+        "district": "Sun Beach",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SouthBeachLifeguardTower",
+        "style": "Whimsical pastel Art Deco beach stand on raised stilts",
+        "dimensions_m": {
+          "length": 5,
+          "width": 4,
+          "height": 6
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 72318,
+        "palette": [
+          {
+            "name": "Lemon Chiffon",
+            "hex": "#FFF3A3"
+          },
+          {
+            "name": "Lagoon Teal",
+            "hex": "#2EC4B6"
+          },
+          {
+            "name": "Coral Red",
+            "hex": "#FF6B6B"
+          },
+          {
+            "name": "Weathered White",
+            "hex": "#F2EFE6"
+          }
+        ],
+        "key_features": [
+          "Raised cabin on timber stilts with ramp access",
+          "Wraparound walkable deck with rescue flag mast",
+          "Curved deco roof with racing-stripe banding",
+          "Rescue buoy hooks and binocular mount"
+        ],
+        "variants": [
+          {
+            "id": "yellow",
+            "label": "Lemon Tower",
+            "summary": "Yellow body with teal stripes"
+          },
+          {
+            "id": "pink",
+            "label": "Flamingo Tower",
+            "summary": "Pink body with white bands"
+          },
+          {
+            "id": "rainbow",
+            "label": "Pride Stripe Tower",
+            "summary": "Multicolor horizontal stripes"
+          },
+          {
+            "id": "storm",
+            "label": "Storm Shuttered",
+            "summary": "Plywood shutters with a red no-swim flag raised"
+          }
+        ],
+        "cad_hardware": [
+          "Galvanized stilt base plate",
+          "Flag mast pulley cleat",
+          "Rescue tube wall bracket"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_eclipse_neon_lounge",
+      "name": "Eclipse Neon Lounge Mocktail Club",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.EclipseNeonLounge",
+      "diskPath": "assets/models/eclipse_neon_lounge/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://76649377857796 v2 -> Workspace.Map.Buildings.MiamiLandmarks.EclipseNeonLounge] 110,412 tris / 15 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/eclipse_neon_lounge/renders/hero_exterior.png",
+        "/repo-assets/models/eclipse_neon_lounge/renders/qa_4view.png",
+        "/repo-assets/models/eclipse_neon_lounge/renders/variants_lineup.png",
+        "/repo-assets/models/eclipse_neon_lounge/renders/baked_closeup.png",
+        "/repo-assets/models/eclipse_neon_lounge/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/eclipse_neon_lounge/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "eclipse_neon_lounge",
+        "name": "Eclipse Neon Lounge Mocktail Club",
+        "district": "Ocean Drive",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.EclipseNeonLounge",
+        "style": "Neon Art Deco nightclub with streamline curves and eclipse disc facade",
+        "dimensions_m": {
+          "length": 22,
+          "width": 18,
+          "height": 10
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 110412,
+        "palette": [
+          {
+            "name": "Midnight Indigo",
+            "hex": "#1B1340"
+          },
+          {
+            "name": "Electric Magenta",
+            "hex": "#FF2FB9"
+          },
+          {
+            "name": "Cyan Glow",
+            "hex": "#2DE2E6"
+          },
+          {
+            "name": "Gold Leaf",
+            "hex": "#D4AF37"
+          }
+        ],
+        "key_features": [
+          "Circular eclipse disc sign with backlit corona ring",
+          "Curved mocktail bar with juice and soda taps",
+          "Sunken dance floor with LED tile grid",
+          "Rooftop terrace with velvet rope VIP booth"
+        ],
+        "variants": [
+          {
+            "id": "open",
+            "label": "Club Night",
+            "summary": "Full neon, LED floor active, crowd spawn points"
+          },
+          {
+            "id": "day",
+            "label": "Brunch Mode",
+            "summary": "Shutters open, natural light, café seating"
+          },
+          {
+            "id": "vip",
+            "label": "VIP Event",
+            "summary": "Red carpet, stanchions and spotlights outside"
+          },
+          {
+            "id": "closed",
+            "label": "Dark",
+            "summary": "Neon off, gate grille down"
+          }
+        ],
+        "cad_hardware": [
+          "Neon tube standoff clip",
+          "Bar tap tower manifold",
+          "Velvet rope stanchion base"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_gregs_coastal_diner",
+      "name": "Greg's Coastal Diner & Cafecito Ventanita",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.GregsCoastalDiner",
+      "diskPath": "assets/models/gregs_coastal_diner/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://72510984907872 v2 -> Workspace.Map.Buildings.MiamiLandmarks.GregsCoastalDiner] 96,000 tris / 14 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/gregs_coastal_diner/renders/hero_exterior.png",
+        "/repo-assets/models/gregs_coastal_diner/renders/qa_4view.png",
+        "/repo-assets/models/gregs_coastal_diner/renders/variants_lineup.png",
+        "/repo-assets/models/gregs_coastal_diner/renders/baked_closeup.png",
+        "/repo-assets/models/gregs_coastal_diner/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/gregs_coastal_diner/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "gregs_coastal_diner",
+        "name": "Greg's Coastal Diner & Cafecito Ventanita",
+        "district": "Calle Sol",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.GregsCoastalDiner",
+        "style": "Streamline Moderne diner with chrome bands and walk-up coffee window",
+        "dimensions_m": {
+          "length": 20,
+          "width": 12,
+          "height": 6
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 96000,
+        "palette": [
+          {
+            "name": "Mint Enamel",
+            "hex": "#B8F2D8"
+          },
+          {
+            "name": "Cherry Vinyl",
+            "hex": "#D7263D"
+          },
+          {
+            "name": "Polished Chrome",
+            "hex": "#DADDE2"
+          },
+          {
+            "name": "Checker Black",
+            "hex": "#1E1E1E"
+          }
+        ],
+        "key_features": [
+          "Rounded corner glazing with horizontal chrome speed lines",
+          "Sidewalk ventanita window serving cafecito and pastelitos",
+          "Counter stools and red vinyl booths on checker floor",
+          "Rooftop pylon sign with neon coffee cup"
+        ],
+        "variants": [
+          {
+            "id": "breakfast",
+            "label": "Morning Rush",
+            "summary": "Ventanita open, outdoor stools set"
+          },
+          {
+            "id": "night",
+            "label": "Late Night",
+            "summary": "Neon cup lit, interior warm glow"
+          },
+          {
+            "id": "retro",
+            "label": "Retro Teal",
+            "summary": "Teal and cream recolor"
+          },
+          {
+            "id": "closed",
+            "label": "Closed",
+            "summary": "Window shutter down, chairs on tables"
+          }
+        ],
+        "cad_hardware": [
+          "Swivel counter stool pedestal",
+          "Ventanita sliding window hinge",
+          "Espresso machine group head"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_sunmart_247_deco",
+      "name": "24/7 SunMart Tropical Art Deco Bodega",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SunMart247Deco",
+      "diskPath": "assets/models/sunmart_247_deco/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://95730961095702 v2 -> Workspace.Map.Buildings.MiamiLandmarks.SunMart247Deco] 101,332 tris / 16 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/sunmart_247_deco/renders/hero_exterior.png",
+        "/repo-assets/models/sunmart_247_deco/renders/qa_4view.png",
+        "/repo-assets/models/sunmart_247_deco/renders/variants_lineup.png",
+        "/repo-assets/models/sunmart_247_deco/renders/baked_closeup.png",
+        "/repo-assets/models/sunmart_247_deco/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/sunmart_247_deco/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "sunmart_247_deco",
+        "name": "24/7 SunMart Tropical Art Deco Bodega",
+        "district": "Calle Sol",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SunMart247Deco",
+        "style": "Tropical Art Deco corner bodega with eyebrow sunshades",
+        "dimensions_m": {
+          "length": 16,
+          "width": 12,
+          "height": 6
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 101332,
+        "palette": [
+          {
+            "name": "Sunburst Orange",
+            "hex": "#FF9F1C"
+          },
+          {
+            "name": "Palm Green",
+            "hex": "#2A9D8F"
+          },
+          {
+            "name": "Cream Stucco",
+            "hex": "#F7EDE2"
+          },
+          {
+            "name": "Sky Blue",
+            "hex": "#8ECAE6"
+          }
+        ],
+        "key_features": [
+          "Corner entrance with rounded deco eyebrow canopy",
+          "Glass-front cooler wall and snack aisles",
+          "Checkout counter with lotto-free ticket display",
+          "Back stockroom and alley loading door"
+        ],
+        "variants": [
+          {
+            "id": "standard",
+            "label": "Open 24/7",
+            "summary": "Bright interior, sign lit"
+          },
+          {
+            "id": "sunset",
+            "label": "Sunset Palette",
+            "summary": "Coral and purple recolor"
+          },
+          {
+            "id": "robbed",
+            "label": "Incident Scene",
+            "summary": "Police tape decal and scattered shelf props"
+          },
+          {
+            "id": "holiday",
+            "label": "Holiday Lights",
+            "summary": "String lights and palm tree decor"
+          }
+        ],
+        "cad_hardware": [
+          "Cooler door hinge and gasket",
+          "Gondola shelf bracket",
+          "Security camera dome mount"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_calle_sol_pawn_gold",
+      "name": "Calle Sol Pawn & Gold Exchange",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.CalleSolPawnGold",
+      "diskPath": "assets/models/calle_sol_pawn_gold/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://82678832959436 v2 -> Workspace.Map.Buildings.MiamiLandmarks.CalleSolPawnGold] 94,052 tris / 16 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/calle_sol_pawn_gold/renders/hero_exterior.png",
+        "/repo-assets/models/calle_sol_pawn_gold/renders/qa_4view.png",
+        "/repo-assets/models/calle_sol_pawn_gold/renders/variants_lineup.png",
+        "/repo-assets/models/calle_sol_pawn_gold/renders/baked_closeup.png",
+        "/repo-assets/models/calle_sol_pawn_gold/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/calle_sol_pawn_gold/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "calle_sol_pawn_gold",
+        "name": "Calle Sol Pawn & Gold Exchange",
+        "district": "Calle Sol",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.CalleSolPawnGold",
+        "style": "Mediterranean Revival storefront with barrel tile roof and wrought iron",
+        "dimensions_m": {
+          "length": 14,
+          "width": 10,
+          "height": 7
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 94052,
+        "palette": [
+          {
+            "name": "Terracotta",
+            "hex": "#C8553D"
+          },
+          {
+            "name": "Gold Exchange",
+            "hex": "#E9C46A"
+          },
+          {
+            "name": "Wrought Iron",
+            "hex": "#2B2D2F"
+          },
+          {
+            "name": "Sandstone",
+            "hex": "#E6D3B3"
+          }
+        ],
+        "key_features": [
+          "Barrel tile awning with hand-painted gold lettering",
+          "Wrought iron window grilles and security gate",
+          "Glass display cases for jewelry and electronics",
+          "Back-office vault room with buzzer door"
+        ],
+        "variants": [
+          {
+            "id": "open",
+            "label": "Open",
+            "summary": "Gate retracted, display lights on"
+          },
+          {
+            "id": "closed",
+            "label": "Gated",
+            "summary": "Accordion gate locked, sign off"
+          },
+          {
+            "id": "vintage",
+            "label": "Vintage",
+            "summary": "Faded paint and older signage"
+          },
+          {
+            "id": "neon",
+            "label": "Neon Gold",
+            "summary": "Gold neon WE BUY GOLD sign lit"
+          }
+        ],
+        "cad_hardware": [
+          "Accordion security gate track",
+          "Display case lock cylinder",
+          "Buzzer door strike plate"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_flamingo_marquee_theatre",
+      "name": "The Flamingo Cinema & Domino Arcade",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.FlamingoMarqueeTheatre",
+      "diskPath": "assets/models/flamingo_marquee_theatre/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://132084134606003 v2 -> Workspace.Map.Buildings.MiamiLandmarks.FlamingoMarqueeTheatre] 126,072 tris / 17 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/flamingo_marquee_theatre/renders/hero_exterior.png",
+        "/repo-assets/models/flamingo_marquee_theatre/renders/qa_4view.png",
+        "/repo-assets/models/flamingo_marquee_theatre/renders/variants_lineup.png",
+        "/repo-assets/models/flamingo_marquee_theatre/renders/baked_closeup.png",
+        "/repo-assets/models/flamingo_marquee_theatre/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/flamingo_marquee_theatre/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "flamingo_marquee_theatre",
+        "name": "The Flamingo Cinema & Domino Arcade",
+        "district": "Downtown",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.FlamingoMarqueeTheatre",
+        "style": "Art Deco movie palace with vertical blade sign and marquee",
+        "dimensions_m": {
+          "length": 30,
+          "width": 20,
+          "height": 16
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 126072,
+        "palette": [
+          {
+            "name": "Flamingo Rose",
+            "hex": "#FF7AA2"
+          },
+          {
+            "name": "Marquee Bulb",
+            "hex": "#FFE8A3"
+          },
+          {
+            "name": "Deco Teal",
+            "hex": "#167D7F"
+          },
+          {
+            "name": "Ivory Terrazzo",
+            "hex": "#EFE9DD"
+          }
+        ],
+        "key_features": [
+          "Vertical FLAMINGO blade sign with chasing bulbs",
+          "Triangular marquee with swappable letter boards",
+          "Terrazzo vestibule with ticket booth and concessions",
+          "Side domino arcade with game tables and retro cabinets"
+        ],
+        "variants": [
+          {
+            "id": "premiere",
+            "label": "Premiere Night",
+            "summary": "Spotlights, red carpet, all bulbs chasing"
+          },
+          {
+            "id": "matinee",
+            "label": "Matinee",
+            "summary": "Daylight, marquee unlit"
+          },
+          {
+            "id": "restored",
+            "label": "Restored Gold",
+            "summary": "Gold and cream recolor"
+          },
+          {
+            "id": "closed",
+            "label": "Dark House",
+            "summary": "Marquee reads CLOSED, doors chained"
+          }
+        ],
+        "cad_hardware": [
+          "Marquee bulb socket strip",
+          "Ticket booth speak-through grille",
+          "Brass door push plate"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_little_sol_courier_hub",
+      "name": "Sun Express Courier & Scooter Dispatch Depot",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.LittleSolCourierHub",
+      "diskPath": "assets/models/little_sol_courier_hub/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://120709065462678 v2 -> Workspace.Map.Buildings.MiamiLandmarks.LittleSolCourierHub] 113,048 tris / 16 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/little_sol_courier_hub/renders/hero_exterior.png",
+        "/repo-assets/models/little_sol_courier_hub/renders/qa_4view.png",
+        "/repo-assets/models/little_sol_courier_hub/renders/variants_lineup.png",
+        "/repo-assets/models/little_sol_courier_hub/renders/baked_closeup.png",
+        "/repo-assets/models/little_sol_courier_hub/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/little_sol_courier_hub/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "little_sol_courier_hub",
+        "name": "Sun Express Courier & Scooter Dispatch Depot",
+        "district": "Calle Sol",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.LittleSolCourierHub",
+        "style": "Streamline Moderne light industrial depot with sawtooth skylights",
+        "dimensions_m": {
+          "length": 26,
+          "width": 18,
+          "height": 8
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 113048,
+        "palette": [
+          {
+            "name": "Express Yellow",
+            "hex": "#FFC300"
+          },
+          {
+            "name": "Route Blue",
+            "hex": "#1D4E89"
+          },
+          {
+            "name": "Concrete",
+            "hex": "#B5B5B0"
+          },
+          {
+            "name": "Signal White",
+            "hex": "#FAFAFA"
+          }
+        ],
+        "key_features": [
+          "Open dispatch bay with scooter parking stalls",
+          "Parcel sorting conveyor and shelving racks",
+          "Dispatcher kiosk with job board screen",
+          "Charging rail for electric scooters"
+        ],
+        "variants": [
+          {
+            "id": "busy",
+            "label": "Peak Shift",
+            "summary": "Parcel stacks, scooters docked"
+          },
+          {
+            "id": "quiet",
+            "label": "Off Shift",
+            "summary": "Empty racks, lights dimmed"
+          },
+          {
+            "id": "branded",
+            "label": "Rebrand",
+            "summary": "Teal and orange livery"
+          },
+          {
+            "id": "storm",
+            "label": "Storm Prep",
+            "summary": "Bay door down, sandbags outside"
+          }
+        ],
+        "cad_hardware": [
+          "Scooter charging dock",
+          "Roller conveyor section",
+          "Parcel shelf upright"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_vice_beach_ocean_pier",
+      "name": "Sun Beach Timber Boardwalk Pier & Pavilion",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.ViceBeachOceanPier",
+      "diskPath": "assets/models/vice_beach_ocean_pier/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://90385105322088 v2 -> Workspace.Map.Buildings.MiamiLandmarks.ViceBeachOceanPier] 122,096 tris / 16 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/vice_beach_ocean_pier/renders/hero_exterior.png",
+        "/repo-assets/models/vice_beach_ocean_pier/renders/qa_4view.png",
+        "/repo-assets/models/vice_beach_ocean_pier/renders/variants_lineup.png",
+        "/repo-assets/models/vice_beach_ocean_pier/renders/baked_closeup.png",
+        "/repo-assets/models/vice_beach_ocean_pier/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/vice_beach_ocean_pier/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "vice_beach_ocean_pier",
+        "name": "Sun Beach Timber Boardwalk Pier & Pavilion",
+        "district": "Sun Beach",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.ViceBeachOceanPier",
+        "style": "Coastal timber boardwalk with Art Deco pavilion terminus",
+        "dimensions_m": {
+          "length": 120,
+          "width": 10,
+          "height": 9
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 122096,
+        "palette": [
+          {
+            "name": "Driftwood",
+            "hex": "#A68A64"
+          },
+          {
+            "name": "Ocean Blue",
+            "hex": "#0077B6"
+          },
+          {
+            "name": "Sea Salt White",
+            "hex": "#F1F5F2"
+          },
+          {
+            "name": "Rope Tan",
+            "hex": "#C9A66B"
+          }
+        ],
+        "key_features": [
+          "Modular timber deck segments on pile bents",
+          "Rope-and-post railing with lamp standards",
+          "Octagonal pavilion with shaded seating and snack kiosk",
+          "Fishing platform and boat tie-up ladder"
+        ],
+        "variants": [
+          {
+            "id": "day",
+            "label": "Sunny Day",
+            "summary": "Umbrellas open, kiosk staffed"
+          },
+          {
+            "id": "night",
+            "label": "Lantern Night",
+            "summary": "Lamp posts and string lights lit"
+          },
+          {
+            "id": "festival",
+            "label": "Beach Festival",
+            "summary": "Banners and stalls along the deck"
+          },
+          {
+            "id": "storm",
+            "label": "Storm Closed",
+            "summary": "Gate locked, wet deck material"
+          }
+        ],
+        "cad_hardware": [
+          "Pile cap bracket",
+          "Dock cleat",
+          "Rope railing post eye bolt"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_ocean_drive_lofts",
+      "name": "Ocean Drive Streamline Moderne Lofts",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.OceanDriveLofts",
+      "diskPath": "assets/models/ocean_drive_lofts/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://139658556584699 v2 -> Workspace.Map.Buildings.MiamiLandmarks.OceanDriveLofts] 119,474 tris / 16 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/ocean_drive_lofts/renders/hero_exterior.png",
+        "/repo-assets/models/ocean_drive_lofts/renders/qa_4view.png",
+        "/repo-assets/models/ocean_drive_lofts/renders/variants_lineup.png",
+        "/repo-assets/models/ocean_drive_lofts/renders/baked_closeup.png",
+        "/repo-assets/models/ocean_drive_lofts/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/ocean_drive_lofts/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "ocean_drive_lofts",
+        "name": "Ocean Drive Streamline Moderne Lofts",
+        "district": "Ocean Drive",
+        "phase": "Phase A — Starter Town",
+        "priority": "P0 Critical",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.OceanDriveLofts",
+        "style": "Streamline Moderne residential with rounded corners and ribbon windows",
+        "dimensions_m": {
+          "length": 28,
+          "width": 18,
+          "height": 18
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 119474,
+        "palette": [
+          {
+            "name": "Shell Pink",
+            "hex": "#F9D5E5"
+          },
+          {
+            "name": "Aqua Band",
+            "hex": "#7FD8D8"
+          },
+          {
+            "name": "Bright White",
+            "hex": "#FFFFFF"
+          },
+          {
+            "name": "Terrazzo Gray",
+            "hex": "#9A9A9A"
+          }
+        ],
+        "key_features": [
+          "Rounded corner tower with stacked ribbon windows",
+          "Terrazzo lobby with mailboxes and elevator",
+          "Furnished walkable loft unit with ocean-view balcony",
+          "Rooftop sundeck with deco spire"
+        ],
+        "variants": [
+          {
+            "id": "pink",
+            "label": "Shell Pink",
+            "summary": "Pink body with aqua bands"
+          },
+          {
+            "id": "mint",
+            "label": "Mint Classic",
+            "summary": "Mint body with white bands"
+          },
+          {
+            "id": "night",
+            "label": "Night Glow",
+            "summary": "Neon outline and lit windows"
+          },
+          {
+            "id": "luxury",
+            "label": "Penthouse Upgrade",
+            "summary": "Gold trim and rooftop pool"
+          }
+        ],
+        "cad_hardware": [
+          "Ribbon window mullion clip",
+          "Balcony railing post base",
+          "Elevator call button plate"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_viceport_logistics_warehouse",
+      "name": "Sun Bay Freight & Customs Warehouse",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.SunCityJobHubs.LogisticsDepot",
+      "diskPath": "assets/models/viceport_logistics_warehouse/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://126398875882474 v2 -> Workspace.SunCityJobHubs.LogisticsDepot] 144,324 tris / 18 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/viceport_logistics_warehouse/renders/hero_exterior.png",
+        "/repo-assets/models/viceport_logistics_warehouse/renders/qa_4view.png",
+        "/repo-assets/models/viceport_logistics_warehouse/renders/variants_lineup.png",
+        "/repo-assets/models/viceport_logistics_warehouse/renders/baked_closeup.png",
+        "/repo-assets/models/viceport_logistics_warehouse/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/viceport_logistics_warehouse/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "viceport_logistics_warehouse",
+        "name": "Sun Bay Freight & Customs Warehouse",
+        "district": "West & Harbor — Sun Bay Port",
+        "phase": "Phase B — Marina & Port",
+        "priority": "P1 High",
+        "targetPath": "Workspace.SunCityJobHubs.LogisticsDepot",
+        "style": "Miami industrial streamline modern: corrugated steel bays over a painted concrete plinth, with a pastel customs office annex",
+        "dimensions_m": {
+          "length": 64,
+          "width": 36,
+          "height": 14
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 144324,
+        "palette": [
+          {
+            "name": "Harbor Teal",
+            "hex": "#2E8C8A"
+          },
+          {
+            "name": "Salt Concrete",
+            "hex": "#D9D3C7"
+          },
+          {
+            "name": "Rust Primer",
+            "hex": "#A4502F"
+          },
+          {
+            "name": "Customs Cream",
+            "hex": "#F2E6C9"
+          }
+        ],
+        "key_features": [
+          "Four 6m roll-up loading doors with dock levelers and bumpers",
+          "Walkable warehouse bay with pallet racking aisles 3.2m wide",
+          "Raised glass-front customs inspection office on a mezzanine",
+          "Clerestory ribbon windows giving soft volumetric daylight"
+        ],
+        "variants": [
+          {
+            "id": "standard",
+            "label": "Standard Operations",
+            "summary": "Clean signage, stacked crates, and forklifts parked at their charge stations"
+          },
+          {
+            "id": "night_shift",
+            "label": "Night Shift",
+            "summary": "Sodium dock lamps, open bay doors, and warm office glow"
+          },
+          {
+            "id": "customs_hold",
+            "label": "Customs Hold",
+            "summary": "Taped inspection zone, sealed containers, and an amber beacon strobe"
+          },
+          {
+            "id": "storm_prep",
+            "label": "Storm Prep",
+            "summary": "Shuttered doors, sandbags, and strapped-down pallets"
+          }
+        ],
+        "cad_hardware": [
+          "Roll-up sectional door rail and drum assembly",
+          "Hydraulic dock leveler plate with steel bumper blocks",
+          "Selective pallet rack uprights with beam clips"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_metro_sanitation_transfer_hub",
+      "name": "Metro-Vice Sanitation & Recycling Depot",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.SunCityJobHubs.SanitationDepot",
+      "diskPath": "assets/models/metro_sanitation_transfer_hub/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://124280837392909 v2 -> Workspace.SunCityJobHubs.SanitationDepot] 126,862 tris / 16 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/metro_sanitation_transfer_hub/renders/hero_exterior.png",
+        "/repo-assets/models/metro_sanitation_transfer_hub/renders/qa_4view.png",
+        "/repo-assets/models/metro_sanitation_transfer_hub/renders/variants_lineup.png",
+        "/repo-assets/models/metro_sanitation_transfer_hub/renders/baked_closeup.png",
+        "/repo-assets/models/metro_sanitation_transfer_hub/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/metro_sanitation_transfer_hub/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "metro_sanitation_transfer_hub",
+        "name": "Metro-Vice Sanitation & Recycling Depot",
+        "district": "West & Harbor — Job Hubs",
+        "phase": "Phase B — Marina & Port",
+        "priority": "P1 High",
+        "targetPath": "Workspace.SunCityJobHubs.SanitationDepot",
+        "style": "Utilitarian tropical municipal: tilt-up concrete with mint-green trim, louvered sunshades, and recycling-sorted color bands",
+        "dimensions_m": {
+          "length": 56,
+          "width": 32,
+          "height": 12
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 126862,
+        "palette": [
+          {
+            "name": "Depot Mint",
+            "hex": "#7FC8A9"
+          },
+          {
+            "name": "Tilt-Up Gray",
+            "hex": "#B8B5AE"
+          },
+          {
+            "name": "Recycle Blue",
+            "hex": "#2F6DB5"
+          },
+          {
+            "name": "Safety Yellow",
+            "hex": "#F2C230"
+          }
+        ],
+        "key_features": [
+          "Three drive-through truck bays sized for refuse trucks",
+          "Walkable tipping floor with a raised safety catwalk",
+          "Crew locker room and dispatch counter for starting sanitation jobs",
+          "Color-coded sorting bins and a compactor hopper"
+        ],
+        "variants": [
+          {
+            "id": "clean",
+            "label": "Freshly Washed",
+            "summary": "Wet floor sheen, organized bins, and trucks lined up"
+          },
+          {
+            "id": "busy_shift",
+            "label": "Busy Shift",
+            "summary": "Full hoppers, active trucks, and loose cardboard bales"
+          },
+          {
+            "id": "eco_upgrade",
+            "label": "Eco Upgrade",
+            "summary": "Rooftop solar canopy and mural-painted bin walls"
+          },
+          {
+            "id": "after_hours",
+            "label": "After Hours",
+            "summary": "Closed gates, motion floodlights, and parked fleet"
+          }
+        ],
+        "cad_hardware": [
+          "Compactor hopper with hydraulic ram housing",
+          "Galvanized grating catwalk with toe-board railings",
+          "Bollard-protected bay door frame with impact guards"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_vice_boatworks_drydock",
+      "name": "Sun Bay Boatworks & Marine Showroom Hangar",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.ViceBoatworksDrydock",
+      "diskPath": "assets/models/vice_boatworks_drydock/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://73113438158991 v2 -> Workspace.Map.Buildings.MiamiLandmarks.ViceBoatworksDrydock] 112,472 tris / 17 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/vice_boatworks_drydock/renders/hero_exterior.png",
+        "/repo-assets/models/vice_boatworks_drydock/renders/qa_4view.png",
+        "/repo-assets/models/vice_boatworks_drydock/renders/variants_lineup.png",
+        "/repo-assets/models/vice_boatworks_drydock/renders/baked_closeup.png",
+        "/repo-assets/models/vice_boatworks_drydock/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/vice_boatworks_drydock/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "vice_boatworks_drydock",
+        "name": "Sun Bay Boatworks & Marine Showroom Hangar",
+        "district": "West & Harbor — Marina",
+        "phase": "Phase B — Marina & Port",
+        "priority": "P1 High",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.ViceBoatworksDrydock",
+        "style": "Nautical Art Deco hangar: barrel-vaulted roof, porthole windows, and a glass showroom facing the water",
+        "dimensions_m": {
+          "length": 60,
+          "width": 40,
+          "height": 16
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 112472,
+        "palette": [
+          {
+            "name": "Marina Navy",
+            "hex": "#1F3A5F"
+          },
+          {
+            "name": "Hull White",
+            "hex": "#F5F5F0"
+          },
+          {
+            "name": "Teak Deck",
+            "hex": "#9A6B3F"
+          },
+          {
+            "name": "Coral Accent",
+            "hex": "#F27C6B"
+          }
+        ],
+        "key_features": [
+          "Walkable drydock bay with cradle stands and a gantry travel lift",
+          "Glass showroom floor with three boat display plinths",
+          "Slipway ramp tying into the water and boat systems",
+          "Parts counter and mechanic workbench for boat customization"
+        ],
+        "variants": [
+          {
+            "id": "showroom",
+            "label": "Showroom Open",
+            "summary": "Polished floors, spotlit boats, and brochure stands"
+          },
+          {
+            "id": "repair",
+            "label": "Repair Day",
+            "summary": "Hull on the cradle with scaffolding and tarps"
+          },
+          {
+            "id": "regatta",
+            "label": "Regatta Week",
+            "summary": "Pennant flags, a trophy case, and a festival banner"
+          },
+          {
+            "id": "hurricane",
+            "label": "Hurricane Lockdown",
+            "summary": "Storm shutters, boats strapped down, and sandbagged slipway"
+          }
+        ],
+        "cad_hardware": [
+          "Gantry travel lift frame with sling winches",
+          "Adjustable boat cradle stands with padded pads",
+          "Marine cleats and fendered bollards along the slipway"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_coastal_trauma_hospital",
+      "name": "Sun City Coastal Medical Center",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.CoastalTraumaHospital",
+      "diskPath": "assets/models/coastal_trauma_hospital/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://106812555134002 v2 -> Workspace.Map.Buildings.MiamiLandmarks.CoastalTraumaHospital] 123,620 tris / 18 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/coastal_trauma_hospital/renders/hero_exterior.png",
+        "/repo-assets/models/coastal_trauma_hospital/renders/qa_4view.png",
+        "/repo-assets/models/coastal_trauma_hospital/renders/variants_lineup.png",
+        "/repo-assets/models/coastal_trauma_hospital/renders/baked_closeup.png",
+        "/repo-assets/models/coastal_trauma_hospital/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/coastal_trauma_hospital/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "coastal_trauma_hospital",
+        "name": "Sun City Coastal Medical Center",
+        "district": "Downtown — Civic Core",
+        "phase": "Phase C — Civic & Skyline",
+        "priority": "P1 High",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.CoastalTraumaHospital",
+        "style": "Tropical modernist healthcare: white stucco bands, vertical aqua fins, and a cantilevered ER canopy",
+        "dimensions_m": {
+          "length": 72,
+          "width": 44,
+          "height": 28
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 123620,
+        "palette": [
+          {
+            "name": "Clinic White",
+            "hex": "#F7F8F6"
+          },
+          {
+            "name": "Aqua Fin",
+            "hex": "#4FC3C9"
+          },
+          {
+            "name": "Emergency Red",
+            "hex": "#D93A3A"
+          },
+          {
+            "name": "Terrazzo Sand",
+            "hex": "#E3D5BC"
+          }
+        ],
+        "key_features": [
+          "Drive-under ER canopy with an ambulance bay",
+          "Walkable ER intake, triage desk, and four treatment bays",
+          "Rooftop helipad with a lit landing ring",
+          "Terrazzo-floored waiting atrium with clerestory light"
+        ],
+        "variants": [
+          {
+            "id": "day",
+            "label": "Day Operations",
+            "summary": "Bright atrium, staff traffic, and open pharmacy window"
+          },
+          {
+            "id": "night_er",
+            "label": "Night ER",
+            "summary": "Red emergency signage glow and lit treatment bays"
+          },
+          {
+            "id": "mass_casualty",
+            "label": "Surge Protocol",
+            "summary": "Overflow triage tents and extra gurneys, non-graphic"
+          },
+          {
+            "id": "renovation",
+            "label": "Wing Renovation",
+            "summary": "Scaffolding on the east wing and temporary signage"
+          }
+        ],
+        "cad_hardware": [
+          "Curtain track and ceiling-mounted privacy rail per bay",
+          "Ambulance bay canopy truss with drainage gutters",
+          "Helipad perimeter lighting and safety net brackets"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_sun_city_fire_station_01",
+      "name": "Metro-Vice Fire & Rescue Station 01",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SunCityFireStation01",
+      "diskPath": "assets/models/sun_city_fire_station_01/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://94917000416651 v2 -> Workspace.Map.Buildings.MiamiLandmarks.SunCityFireStation01] 97,240 tris / 17 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/sun_city_fire_station_01/renders/hero_exterior.png",
+        "/repo-assets/models/sun_city_fire_station_01/renders/qa_4view.png",
+        "/repo-assets/models/sun_city_fire_station_01/renders/variants_lineup.png",
+        "/repo-assets/models/sun_city_fire_station_01/renders/baked_closeup.png",
+        "/repo-assets/models/sun_city_fire_station_01/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/sun_city_fire_station_01/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "sun_city_fire_station_01",
+        "name": "Metro-Vice Fire & Rescue Station 01",
+        "district": "Downtown — Civic Core",
+        "phase": "Phase C — Civic & Skyline",
+        "priority": "P1 High",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SunCityFireStation01",
+        "style": "Mediterranean Revival firehouse: red barrel-tile roof, arched bay doors, and a stucco hose-drying tower",
+        "dimensions_m": {
+          "length": 40,
+          "width": 28,
+          "height": 18
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 97240,
+        "palette": [
+          {
+            "name": "Engine Red",
+            "hex": "#C4302B"
+          },
+          {
+            "name": "Stucco Ivory",
+            "hex": "#F1E7D3"
+          },
+          {
+            "name": "Barrel Tile",
+            "hex": "#B5562F"
+          },
+          {
+            "name": "Chrome Trim",
+            "hex": "#C9CDD2"
+          }
+        ],
+        "key_features": [
+          "Walkable three-bay apparatus hall with glazed arched doors",
+          "Brass fire pole dropping from the crew dorm",
+          "Hose tower with a training balcony",
+          "Turnout gear lockers and a dispatch alarm board"
+        ],
+        "variants": [
+          {
+            "id": "standby",
+            "label": "Standby",
+            "summary": "Doors closed, trucks polished, and gear racked"
+          },
+          {
+            "id": "callout",
+            "label": "Active Callout",
+            "summary": "Doors open, beacons flashing, and bay lights on"
+          },
+          {
+            "id": "open_house",
+            "label": "Community Open House",
+            "summary": "Bunting, a kids' safety booth, and a display engine"
+          },
+          {
+            "id": "night",
+            "label": "Night Watch",
+            "summary": "Warm dorm windows and a lit station number sign"
+          }
+        ],
+        "cad_hardware": [
+          "Bi-fold glazed apparatus door hinge assembly",
+          "Brass fire pole with floor hole guard",
+          "Turnout gear rack with boot trays"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_sun_city_hall_rotunda",
+      "name": "Sun City Hall & Licensing Rotunda",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SunCityHallRotunda",
+      "diskPath": "assets/models/sun_city_hall_rotunda/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://132580201415959 v2 -> Workspace.Map.Buildings.MiamiLandmarks.SunCityHallRotunda] 112,222 tris / 18 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/sun_city_hall_rotunda/renders/hero_exterior.png",
+        "/repo-assets/models/sun_city_hall_rotunda/renders/qa_4view.png",
+        "/repo-assets/models/sun_city_hall_rotunda/renders/variants_lineup.png",
+        "/repo-assets/models/sun_city_hall_rotunda/renders/baked_closeup.png",
+        "/repo-assets/models/sun_city_hall_rotunda/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/sun_city_hall_rotunda/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "sun_city_hall_rotunda",
+        "name": "Sun City Hall & Licensing Rotunda",
+        "district": "Downtown — Civic Core",
+        "phase": "Phase C — Civic & Skyline",
+        "priority": "P1 High",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.SunCityHallRotunda",
+        "style": "Miami Art Deco civic monument: domed rotunda, fluted pilasters, keystone friezes, and pastel terrazzo",
+        "dimensions_m": {
+          "length": 58,
+          "width": 58,
+          "height": 32
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 112222,
+        "palette": [
+          {
+            "name": "Deco Peach",
+            "hex": "#F4B9A0"
+          },
+          {
+            "name": "Limestone",
+            "hex": "#E8E1D0"
+          },
+          {
+            "name": "Patina Dome",
+            "hex": "#5FA39A"
+          },
+          {
+            "name": "Gilded Trim",
+            "hex": "#C9A14A"
+          }
+        ],
+        "key_features": [
+          "Walkable central rotunda with a sunburst terrazzo inlay",
+          "Licensing counters for business, vehicle, and job permits",
+          "Council chamber with tiered public seating",
+          "Grand stair entry with flag poles and fountain forecourt"
+        ],
+        "variants": [
+          {
+            "id": "civic_day",
+            "label": "Civic Day",
+            "summary": "Open counters, queue ropes, and daylight through the oculus"
+          },
+          {
+            "id": "ceremony",
+            "label": "Inauguration Ceremony",
+            "summary": "Podium, bunting, and red carpet on the stair"
+          },
+          {
+            "id": "night_lit",
+            "label": "Night Illuminated",
+            "summary": "Uplit dome and neon-accented deco frieze"
+          },
+          {
+            "id": "protest",
+            "label": "Public Assembly",
+            "summary": "Barricades and a peaceful sign-holding crowd zone"
+          }
+        ],
+        "cad_hardware": [
+          "Oculus skylight ring with glazing mullions",
+          "Brass queue stanchions with retractable belts",
+          "Fluted pilaster capital and keystone frieze modules"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_midtown_financial_bank",
+      "name": "Midtown Brickell Financial Bank",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.MidtownFinancialBank",
+      "diskPath": "assets/models/midtown_financial_bank/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://120879214163264 v2 -> Workspace.Map.Buildings.MiamiLandmarks.MidtownFinancialBank] 110,642 tris / 17 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/midtown_financial_bank/renders/hero_exterior.png",
+        "/repo-assets/models/midtown_financial_bank/renders/qa_4view.png",
+        "/repo-assets/models/midtown_financial_bank/renders/variants_lineup.png",
+        "/repo-assets/models/midtown_financial_bank/renders/baked_closeup.png",
+        "/repo-assets/models/midtown_financial_bank/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/midtown_financial_bank/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "midtown_financial_bank",
+        "name": "Midtown Brickell Financial Bank",
+        "district": "Brickell — Financial District",
+        "phase": "Phase C — Civic & Skyline",
+        "priority": "P1 High",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.MidtownFinancialBank",
+        "style": "Brickell neo-modern finance: polished granite base, bronze-tinted curtain wall, and a double-height banking hall",
+        "dimensions_m": {
+          "length": 42,
+          "width": 30,
+          "height": 20
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 110642,
+        "palette": [
+          {
+            "name": "Bronze Glass",
+            "hex": "#7A5C3E"
+          },
+          {
+            "name": "Black Granite",
+            "hex": "#2B2B2E"
+          },
+          {
+            "name": "Marble Veil",
+            "hex": "#ECE8E1"
+          },
+          {
+            "name": "Brickell Gold",
+            "hex": "#D4AF37"
+          }
+        ],
+        "key_features": [
+          "Walkable teller hall with six glass-screened stations",
+          "Basement vault with a round door and safe deposit wall",
+          "Private banking offices along a mezzanine",
+          "Lobby ATM vestibule with secure interlock doors"
+        ],
+        "variants": [
+          {
+            "id": "business_hours",
+            "label": "Business Hours",
+            "summary": "Open tellers, queue lines, and brochure racks"
+          },
+          {
+            "id": "closed",
+            "label": "After Close",
+            "summary": "Security shutters down and vault sealed"
+          },
+          {
+            "id": "lockdown",
+            "label": "Security Lockdown",
+            "summary": "Alarm lights and closed teller screens, non-graphic"
+          },
+          {
+            "id": "holiday",
+            "label": "Holiday Season",
+            "summary": "Palm-tree lights and gold-ribbon decor"
+          }
+        ],
+        "cad_hardware": [
+          "Round vault door with hinge arm and locking bolts",
+          "Teller counter security glazing with pass-through trays",
+          "Interlocking vestibule door frames with card readers"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_civic_express_transit_plaza",
+      "name": "Civic Center Gullwing Transit & Taxi Hub",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.SunCityJobHubs.TaxiDepot",
+      "diskPath": "assets/models/civic_express_transit_plaza/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://84240342039953 v2 -> Workspace.SunCityJobHubs.TaxiDepot] 118,693 tris / 17 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/civic_express_transit_plaza/renders/hero_exterior.png",
+        "/repo-assets/models/civic_express_transit_plaza/renders/qa_4view.png",
+        "/repo-assets/models/civic_express_transit_plaza/renders/variants_lineup.png",
+        "/repo-assets/models/civic_express_transit_plaza/renders/baked_closeup.png",
+        "/repo-assets/models/civic_express_transit_plaza/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/civic_express_transit_plaza/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "civic_express_transit_plaza",
+        "name": "Civic Center Gullwing Transit & Taxi Hub",
+        "district": "Downtown — Civic Core",
+        "phase": "Phase C — Civic & Skyline",
+        "priority": "P1 High",
+        "targetPath": "Workspace.SunCityJobHubs.TaxiDepot",
+        "style": "Space-age Miami MiMo: gullwing concrete canopies, terrazzo concourse, and neon wayfinding",
+        "dimensions_m": {
+          "length": 66,
+          "width": 34,
+          "height": 13
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 118693,
+        "palette": [
+          {
+            "name": "Taxi Yellow",
+            "hex": "#F7C531"
+          },
+          {
+            "name": "MiMo Turquoise",
+            "hex": "#3BB5C4"
+          },
+          {
+            "name": "Canopy White",
+            "hex": "#F4F2EC"
+          },
+          {
+            "name": "Neon Magenta",
+            "hex": "#E0408F"
+          }
+        ],
+        "key_features": [
+          "Twin gullwing canopies over a taxi queue lane",
+          "Walkable concourse with ticket kiosks and benches",
+          "Taxi dispatch office for starting driver jobs",
+          "Bus bays with real-time departure boards"
+        ],
+        "variants": [
+          {
+            "id": "rush_hour",
+            "label": "Rush Hour",
+            "summary": "Crowded concourse and a full taxi queue"
+          },
+          {
+            "id": "late_night",
+            "label": "Late Night",
+            "summary": "Neon wayfinding glow and sparse waiting riders"
+          },
+          {
+            "id": "rain",
+            "label": "Rain Day",
+            "summary": "Wet terrazzo sheen and dripping canopy edges"
+          },
+          {
+            "id": "event",
+            "label": "Event Shuttle",
+            "summary": "Pop-up shuttle signage and crowd barriers"
+          }
+        ],
+        "cad_hardware": [
+          "Gullwing canopy cantilever ribs with drainage scuppers",
+          "Departure board mounting frames",
+          "Taxi queue bollards and curb ramps"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_brickell_centurion_tower",
+      "name": "Brickell Centurion Glass Condo Tower & Lobby",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.BrickellCenturionTower",
+      "diskPath": "assets/models/brickell_centurion_tower/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://88531087032734 v2 -> Workspace.Map.Buildings.MiamiLandmarks.BrickellCenturionTower] 148,108 tris / 18 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/brickell_centurion_tower/renders/hero_exterior.png",
+        "/repo-assets/models/brickell_centurion_tower/renders/qa_4view.png",
+        "/repo-assets/models/brickell_centurion_tower/renders/variants_lineup.png",
+        "/repo-assets/models/brickell_centurion_tower/renders/baked_closeup.png",
+        "/repo-assets/models/brickell_centurion_tower/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/brickell_centurion_tower/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "brickell_centurion_tower",
+        "name": "Brickell Centurion Glass Condo Tower & Lobby",
+        "district": "Brickell — Skyline",
+        "phase": "Phase C — Civic & Skyline",
+        "priority": "P1 High",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.BrickellCenturionTower",
+        "style": "Contemporary Brickell high-rise: twisting glass curtain wall, sculpted balconies, and a hotel-grade lobby",
+        "dimensions_m": {
+          "length": 38,
+          "width": 32,
+          "height": 160
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 148108,
+        "palette": [
+          {
+            "name": "Bay Blue Glass",
+            "hex": "#5E9FC9"
+          },
+          {
+            "name": "Pearl Spandrel",
+            "hex": "#E9EEF1"
+          },
+          {
+            "name": "Onyx Lobby",
+            "hex": "#1E1F24"
+          },
+          {
+            "name": "Sunset Champagne",
+            "hex": "#E7C9A0"
+          }
+        ],
+        "key_features": [
+          "Walkable double-height lobby with a concierge desk",
+          "Elevator core with bank call panels",
+          "Porte-cochère drop-off with a water feature",
+          "LED crown lighting at the rooftop parapet"
+        ],
+        "variants": [
+          {
+            "id": "day",
+            "label": "Daytime",
+            "summary": "Reflective glass and an active concierge"
+          },
+          {
+            "id": "sunset",
+            "label": "Golden Hour",
+            "summary": "Champagne-tinted facade and warm lobby lighting"
+          },
+          {
+            "id": "night_crown",
+            "label": "Night Crown",
+            "summary": "Color-cycling LED crown and lit balconies"
+          },
+          {
+            "id": "construction",
+            "label": "Final Fit-Out",
+            "summary": "Tower crane on top and partially glazed upper floors"
+          }
+        ],
+        "cad_hardware": [
+          "Unitized curtain wall mullion and transom profiles",
+          "Glass balcony balustrade with standoff fittings",
+          "Elevator call panel and landing door frames"
+        ]
+      }
+    },
+    {
+      "id": "arch_miami_club_malibu_pavilion",
+      "name": "Club Malibu Waterfront Sunset Pavilion",
+      "game": "Sun City RP",
+      "category": "Miami Architecture",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.ClubMalibuPavilion",
+      "diskPath": "assets/models/club_malibu_pavilion/",
+      "notes": "[REV 2 HIGH-POLY PACKAGE rbxassetid://86519138894534 v2 -> Workspace.Map.Buildings.MiamiLandmarks.ClubMalibuPavilion] 138,992 tris / 17 single-material MeshParts, Cycles OPTIX Tri-2K PBR, embedded-texture FBX, transparent glass, walkable interior, Velum Forge v1.2.0. 2020s Modern Contemporary Miami style. Placement audited 2026-11-28: on sidewalk parcel, 0 road hits, 0 overlaps, orthogonal, PackageLink v2.",
+      "renders": [
+        "/repo-assets/models/club_malibu_pavilion/renders/hero_exterior.png",
+        "/repo-assets/models/club_malibu_pavilion/renders/qa_4view.png",
+        "/repo-assets/models/club_malibu_pavilion/renders/variants_lineup.png",
+        "/repo-assets/models/club_malibu_pavilion/renders/baked_closeup.png",
+        "/repo-assets/models/club_malibu_pavilion/renders/lod_comparison_sheet.png",
+        "/repo-assets/models/club_malibu_pavilion/renders/qa_contact_material.png"
+      ],
+      "designSpec": {
+        "slug": "club_malibu_pavilion",
+        "name": "Club Malibu Waterfront Sunset Pavilion",
+        "district": "West & Harbor — Promenade",
+        "phase": "Phase D — Estates & Coast",
+        "priority": "P1 High",
+        "targetPath": "Workspace.Map.Buildings.MiamiLandmarks.ClubMalibuPavilion",
+        "style": "Neon Art Deco beach club: curved stucco bands, a glass-block bar, and an open-air sunset deck over the water",
+        "dimensions_m": {
+          "length": 48,
+          "width": 30,
+          "height": 12
+        },
+        "walkable_interior": true,
+        "tri_budget_lod0": 138992,
+        "palette": [
+          {
+            "name": "Malibu Pink",
+            "hex": "#F48FB1"
+          },
+          {
+            "name": "Ocean Drive Teal",
+            "hex": "#26A6A4"
+          },
+          {
+            "name": "Sunset Orange",
+            "hex": "#FF8A3D"
+          },
+          {
+            "name": "Sand Stucco",
+            "hex": "#F3E3C3"
+          }
+        ],
+        "key_features": [
+          "Walkable lounge with a curved glass-block bar (mocktails only, 13+)",
+          "Elevated DJ booth and an open dance floor",
+          "Cantilevered sunset deck with a boat-access dock",
+          "Neon script signage and porthole lounge booths"
+        ],
+        "variants": [
+          {
+            "id": "sunset_lounge",
+            "label": "Sunset Lounge",
+            "summary": "Warm ambient lighting and chill seating"
+          },
+          {
+            "id": "night_party",
+            "label": "Night Party",
+            "summary": "Neon at full glow, DJ lights, and a crowded floor"
+          },
+          {
+            "id": "private_event",
+            "label": "Private Event",
+            "summary": "Velvet ropes and a reserved VIP deck"
+          },
+          {
+            "id": "morning",
+            "label": "Morning Brunch",
+            "summary": "Open shutters, brunch tables, and daylight"
+          }
+        ],
+        "cad_hardware": [
+          "Glass-block bar wall modules with LED channel",
+          "DJ booth truss with lighting clamps",
+          "Dock cleats and floating pier connectors"
+        ]
+      }
+    },
+    {
+      "id": "fish_mahi_mahi",
+      "name": "Mahi-Mahi (4 Variants + Swim Rig + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Marine Fauna",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.FishModels.MahiMahi.Common",
+      "diskPath": "assets/models/mahi_mahi/",
+      "notes": "[SHIPPED FBX rbxassetid://106791586881894 -> ReplicatedStorage.Assets.FishModels.MahiMahi.Common] 4 PBR variants (bull_dorado, blue_phase_lit, sunset_coral, albino_gold_legendary) + swim rig built. Studio folder is currently empty (0 meshes).",
+      "renders": [
+        "/repo-assets/models/mahi_mahi/renders/variants_lineup.png",
+        "/repo-assets/models/mahi_mahi/renders/mahi_side_profile.png",
+        "/repo-assets/models/mahi_mahi/renders/baked_scales_head_closeup.png",
+        "/repo-assets/models/mahi_mahi/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "fish_pacific_sardine",
+      "name": "Pacific Sardine (4 Variants + 5 Rigs + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Marine Fauna",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.FishModels.PacificSardine.Common",
+      "diskPath": "assets/models/pacific_sardine/",
+      "notes": "[SHIPPED FBX rbxassetid://116805092516248 -> ReplicatedStorage.Assets.FishModels.PacificSardine.Common] 4 PBR variants + rigged GLBs/FBXs ready on disk. Studio folder is currently empty (0 meshes).",
+      "renders": [
+        "/repo-assets/models/pacific_sardine/renders/variants_lineup.png",
+        "/repo-assets/models/pacific_sardine/renders/sardine_side_profile.png",
+        "/repo-assets/models/pacific_sardine/renders/baked_closeup.png",
+        "/repo-assets/models/pacific_sardine/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "fish_regal_tang",
+      "name": "Regal Tang (4 Variants + Swim Rig + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Marine Fauna",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.FishModels.RegalTang.Common",
+      "diskPath": "assets/models/regal_tang/",
+      "notes": "[SHIPPED FBX rbxassetid://135003993669905 -> ReplicatedStorage.Assets.FishModels.RegalTang.Common] 4 PBR variants (royal_palette, yellow_belly_indian, violet_reef, sunburst_xanthic) ready on disk. Studio folder is empty.",
+      "renders": [
+        "/repo-assets/models/regal_tang/renders/variants_lineup.png",
+        "/repo-assets/models/regal_tang/renders/regal_tang_side_profile.png",
+        "/repo-assets/models/regal_tang/renders/baked_closeup.png",
+        "/repo-assets/models/regal_tang/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "fish_orange_clownfish",
+      "name": "Orange Clownfish (4 Variants + Swim Rig + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Marine Fauna",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.FishModels.OrangeClownfish.Common",
+      "diskPath": "assets/models/orange_clownfish/",
+      "notes": "[SHIPPED FBX rbxassetid://90610272697843 -> ReplicatedStorage.Assets.FishModels.OrangeClownfish.Common] 4 PBR variants (percula_classic, misbar_coral, black_darwin, snowflake_platinum) ready on disk. Studio folder is empty.",
+      "renders": [
+        "/repo-assets/models/orange_clownfish/renders/variants_lineup.png",
+        "/repo-assets/models/orange_clownfish/renders/clownfish_side_profile.png",
+        "/repo-assets/models/orange_clownfish/renders/baked_closeup.png",
+        "/repo-assets/models/orange_clownfish/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "reef_brain_coral",
+      "name": "Brain Coral Boulder (4 Variants + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.BrainCoralBoulder",
+      "diskPath": "assets/models/brain_coral_boulder/",
+      "notes": "[SHIPPED FBX rbxassetid://88748763244394 -> ReplicatedStorage.Assets.UnderwaterModels.BrainCoralBoulder] Complete with 4 variants + studio_setup.luau. UnderwaterModels in Studio is currently empty.",
+      "renders": [
+        "/repo-assets/models/brain_coral_boulder/renders/variants_lineup.png",
+        "/repo-assets/models/brain_coral_boulder/renders/qa_contact_material.png",
+        "/repo-assets/models/brain_coral_boulder/renders/qa_contact_diagnostic.png",
+        "/repo-assets/models/brain_coral_boulder/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "reef_staghorn_coral",
+      "name": "Staghorn Coral (4 Variants + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.StaghornCoral",
+      "diskPath": "assets/models/staghorn_coral/",
+      "notes": "[SHIPPED FBX rbxassetid://83105512490422 -> ReplicatedStorage.Assets.UnderwaterModels.StaghornCoral] Complete with 4 variants + studio_setup.luau. Ready to import & scatter.",
+      "renders": [
+        "/repo-assets/models/staghorn_coral/renders/variants_lineup.png",
+        "/repo-assets/models/staghorn_coral/renders/qa_contact_material.png",
+        "/repo-assets/models/staghorn_coral/renders/qa_contact_diagnostic.png",
+        "/repo-assets/models/staghorn_coral/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "reef_tube_sponge",
+      "name": "Tube Sponge Cluster (4 Variants + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.TubeSpongeCluster",
+      "diskPath": "assets/models/tube_sponge_cluster/",
+      "notes": "[SHIPPED FBX rbxassetid://134490612403346 -> ReplicatedStorage.Assets.UnderwaterModels.TubeSpongeCluster] Complete with 4 variants + studio_setup.luau. Ready to import & scatter.",
+      "renders": [
+        "/repo-assets/models/tube_sponge_cluster/renders/variants_lineup.png",
+        "/repo-assets/models/tube_sponge_cluster/renders/baked_closeup.png",
+        "/repo-assets/models/tube_sponge_cluster/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "reef_kelp_seagrass",
+      "name": "Kelp & Seagrass Clump (Rigged Sway + 4 Variants)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.KelpSeagrassClump",
+      "diskPath": "assets/models/kelp_seagrass_clump/",
+      "notes": "[SHIPPED FBX rbxassetid://124134886710735 -> ReplicatedStorage.Assets.UnderwaterModels.KelpSeagrassClump] Rigged Sway1..Sway4 bone chain + 4 variants ready on disk. UnderwaterSway tag count in Studio is 0.",
+      "renders": [
+        "/repo-assets/models/kelp_seagrass_clump/renders/variants_lineup.png",
+        "/repo-assets/models/kelp_seagrass_clump/renders/baked_closeup.png",
+        "/repo-assets/models/kelp_seagrass_clump/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "reef_ocean_seabed",
+      "name": "Ocean Reef Seabed Shelf (4 Variants + LOD1-3)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.OceanReefSeabed",
+      "diskPath": "assets/models/ocean_reef_seabed/",
+      "notes": "[SHIPPED FBX rbxassetid://88046719185969 -> ReplicatedStorage.Assets.UnderwaterModels.OceanReefSeabed] Replaces 16 empty MarianaTrenches.BottomOfTheOACEEAN placeholders.",
+      "renders": [
+        "/repo-assets/models/ocean_reef_seabed/renders/variants_lineup.png",
+        "/repo-assets/models/ocean_reef_seabed/renders/baked_closeup.png",
+        "/repo-assets/models/ocean_reef_seabed/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "reef_table_plate_coral",
+      "name": "Table Plate Coral (Acropora Canopy)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Missing / Unbuilt",
+      "priority": "P2 Medium",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.TablePlateCoral",
+      "diskPath": "",
+      "notes": "Defined in UnderwaterDefinitions.luau; currently falls back to 2-Part SmoothPlastic blockout.",
+      "renders": []
+    },
+    {
+      "id": "reef_sea_anemone",
+      "name": "Sea Anemone (Rigged Sway Host for Clownfish)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Missing / Unbuilt",
+      "priority": "P2 Medium",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.SeaAnemone",
+      "diskPath": "",
+      "notes": "Defined in UnderwaterDefinitions.luau (SupportsBoneChain = true); unbuilt.",
+      "renders": []
+    },
+    {
+      "id": "reef_sea_fan",
+      "name": "Sea Fan Gorgonian (Rigged Sway Lattice)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Missing / Unbuilt",
+      "priority": "P2 Medium",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.SeaFanGorgonian",
+      "diskPath": "",
+      "notes": "Defined in UnderwaterDefinitions.luau (SupportsBoneChain = true); unbuilt.",
+      "renders": []
+    },
+    {
+      "id": "reef_limestone_arch",
+      "name": "Limestone Reef Arch (Swim-Through Tunnel)",
+      "game": "Sun City RP",
+      "category": "Underwater Reef",
+      "stage": "Missing / Unbuilt",
+      "priority": "P2 Medium",
+      "targetPath": "ReplicatedStorage.Assets.UnderwaterModels.LimestoneArch",
+      "diskPath": "",
+      "notes": "16x11.5x7.5 stud karst reef arch in UnderwaterDefinitions.luau; unbuilt.",
+      "renders": []
+    },
+    {
+      "id": "boat_sunrunner_24",
+      "name": "Sunrunner 24 -> HarborRunabout ($28,000)",
+      "game": "Sun City RP",
+      "category": "Boats & Marine",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ServerStorage.Assets.Vehicles.HarborRunabout",
+      "diskPath": "assets/models/sunrunner_24/",
+      "notes": "[LIVE IN STUDIO -> ServerStorage.Assets.Vehicles.HarborRunabout] 4 PBR variants + CAD hardware ready. 2 test instances sit loose in Workspace, while Vehicles.HarborRunabout is still 31 primitive Parts.",
+      "renders": [
+        "/repo-assets/models/sunrunner_24/renders/hero.png",
+        "/repo-assets/models/sunrunner_24/renders/variants_lineup.png",
+        "/repo-assets/models/sunrunner_24/renders/cockpit_helm.png",
+        "/repo-assets/models/sunrunner_24/renders/contact_sheet_material.png",
+        "/repo-assets/models/sunrunner_24/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "boat_suncity_cruiser",
+      "name": "Sun City Cabin Cruiser -> SunBayCruiser ($195,000)",
+      "game": "Sun City RP",
+      "category": "Boats & Marine",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "ServerStorage.Assets.Vehicles.SunBayCruiser",
+      "diskPath": "assets/models/boat/",
+      "notes": "[LIVE IN STUDIO -> ServerStorage.Assets.Vehicles.SunBayCruiser] FBX & setup_boat_in_studio.luau built (in ArchivedModels.suncity_cruiser), while Vehicles.SunBayCruiser is still 39 primitive Parts.",
+      "renders": [
+        "/repo-assets/models/boat/preview.png",
+        "/repo-assets/models/boat/preview_helm.png",
+        "/repo-assets/models/boat/preview_interior.png",
+        "/repo-assets/models/boat/preview_keel.png"
+      ]
+    },
+    {
+      "id": "boat_sun_bay_skiff",
+      "name": "Sun Bay 14ft Utility Skiff ($9,500)",
+      "game": "Sun City RP",
+      "category": "Boats & Marine",
+      "stage": "Wired & Shipped",
+      "priority": "P2 Medium",
+      "targetPath": "ServerStorage.Assets.Vehicles.SunBaySkiff",
+      "diskPath": "tools/blender/build_utility_boat_14ft.py",
+      "notes": "50 meshes + VehiclePreview live in Studio.",
+      "renders": []
+    },
+    {
+      "id": "boat_coastal_interceptor",
+      "name": "Coastal Interceptor Twin-Outboard RIB ($68,000)",
+      "game": "Sun City RP",
+      "category": "Boats & Marine",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Vehicles.CoastalInterceptor",
+      "diskPath": "",
+      "notes": "Currently 0 meshes / 44 primitive Parts in Vehicles & VehiclePreviews.",
+      "renders": []
+    },
+    {
+      "id": "arch_pizzeria",
+      "name": "Walk-In Sun Slice Pizzeria (4 Variants + 5 Stations)",
+      "game": "Sun City RP",
+      "category": "Architecture & Venues",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.Buildings.Pizzeria.SunSliceBrickPizzeria",
+      "diskPath": "assets/models/pizzeria/",
+      "notes": "[LIVE IN STUDIO -> Workspace.Map.Buildings.Pizzeria.SunSliceBrickPizzeria] pizzeria_brooklyn_coal_oven sits loose in Workspace root; all 5 Pizzeria* CollectionService station tags have 0 instances.",
+      "renders": [
+        "/repo-assets/models/pizzeria/renders/variants_lineup.png",
+        "/repo-assets/models/pizzeria/renders/refcam_00.png",
+        "/repo-assets/models/pizzeria/renders/refcam_02.png",
+        "/repo-assets/models/pizzeria/renders/qa_contact_material.png",
+        "/repo-assets/models/pizzeria/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "prop_hotdog_stand",
+      "name": "Sun City Classic Hotdog Stand (4 Variants + LOD0-3)",
+      "game": "Sun City RP",
+      "category": "Props & Street",
+      "stage": "Wired & Shipped",
+      "priority": "P0 Critical",
+      "targetPath": "Workspace.Map.StreetAssets.BoardwalkHotdogStand",
+      "diskPath": "assets/models/hotdog_stand/",
+      "notes": "[LIVE IN STUDIO -> Workspace.Map.StreetAssets.BoardwalkHotdogStand] hotdog_stand_classic_boardwalk sits loose in Workspace; 3 other variants unimported; GregsCoastalDiner is still 0m/30p graybox.",
+      "renders": [
+        "/repo-assets/models/hotdog_stand/renders/variants_lineup.png",
+        "/repo-assets/models/hotdog_stand/renders/refcam_00.png",
+        "/repo-assets/models/hotdog_stand/renders/baked_closeup.png",
+        "/repo-assets/models/hotdog_stand/renders/qa_contact_material.png",
+        "/repo-assets/models/hotdog_stand/renders/lod_comparison_sheet.png"
+      ]
+    },
+    {
+      "id": "prop_courier_kit",
+      "name": "Courier Delivery Bin & Parcel FBX Props",
+      "game": "Sun City RP",
+      "category": "Props & Street",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.CourierAuthored + ServerStorage.Assets.Devices.CourierPackage",
+      "diskPath": "assets/models/courier/",
+      "notes": "[SHIPPED FBX rbxassetid://125017220458722 / 100453866494317 -> Workspace.CourierAuthored + ServerStorage.Assets.Devices.CourierPackage] courier_bin.fbx & courier_package.fbx ready on disk; Workspace still uses 687 primitive Parts and courier_package item has no Tool.",
+      "renders": [
+        "/repo-assets/models/courier/preview.png"
+      ]
+    },
+    {
+      "id": "arch_marina_kit",
+      "name": "Blender Marina & Port Kit (8 Mesh Structures)",
+      "game": "Sun City RP",
+      "category": "Architecture & Venues",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.SunBayMarina + Port",
+      "diskPath": "C:/Users/c0dec/OneDrive/Desktop/Design Model Output/marina_exports/",
+      "notes": "[LIVE IN STUDIO -> Workspace.Map.Buildings.SunBayMarina + Port] Sitting in ServerStorage.Assets.BlenderMarinaKit while CityExpansion_VicePort is 0m/0p and FreightTerminal is 0m/494p.",
+      "renders": []
+    },
+    {
+      "id": "veh_executive_suv",
+      "name": "Executive SUV ($38,000 Dealership Car)",
+      "game": "Sun City RP",
+      "category": "Vehicles",
+      "stage": "Missing / Unbuilt",
+      "priority": "P0 Critical",
+      "targetPath": "ServerStorage.Assets.Vehicles.ExecutiveSUV",
+      "diskPath": "",
+      "notes": "Listed in VehicleCatalogDefinitions & VendorDefinitions.cars, but completely absent from Vehicles and VehiclePreviews.",
+      "renders": []
+    },
+    {
+      "id": "veh_roshe_911",
+      "name": "2019 Roshe 911 ($120,000 Sports Coupe)",
+      "game": "Sun City RP",
+      "category": "Vehicles",
+      "stage": "Imported in Studio",
+      "priority": "P0 Critical",
+      "targetPath": "ServerStorage.Assets.Vehicles.Roshe911",
+      "diskPath": "src/ServerStorage/Assets/Vehicles/Roshe911",
+      "notes": "[SPAWN FIXED: renamed 'Rosche 911' -> 'Roshe911' in ServerStorage.Assets.Vehicles] Remaining: replace empty third-party trim SurfaceAppearances.",
+      "renders": []
+    },
+    {
+      "id": "veh_oldsmobile_wagon",
+      "name": "1993 Cutlass Cruiser Wagon ($0 Starter Car)",
+      "game": "Sun City RP",
+      "category": "Vehicles",
+      "stage": "Imported in Studio",
+      "priority": "P2 Medium",
+      "targetPath": "ServerStorage.Assets.Vehicles.OldsmobileWagon",
+      "diskPath": "src/ServerStorage/Assets/Vehicles/OldsmobileWagon",
+      "notes": "Live in Studio (233 meshes), but has 5 empty exhaust SoundIds and 12 empty SurfaceAppearances.",
+      "renders": []
+    },
+    {
+      "id": "veh_civic_sir",
+      "name": "Civic SiR ($7,500 Sport Compact)",
+      "game": "Sun City RP",
+      "category": "Vehicles",
+      "stage": "Wired & Shipped",
+      "priority": "P3 Low",
+      "targetPath": "ServerStorage.Assets.Vehicles.CivicSiR",
+      "diskPath": "src/ServerStorage/Assets/Vehicles/CivicSiR",
+      "notes": "76 meshes, 32 textures, 16 sounds, A-Chassis & VehiclePreview live.",
+      "renders": []
+    },
+    {
+      "id": "veh_career_fleet",
+      "name": "Career & Emergency Fleet (Sanitation, Freight, Delivery Scooter, Taxi, Police, EMS)",
+      "game": "Sun City RP",
+      "category": "Vehicles",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Vehicles",
+      "diskPath": "",
+      "notes": "Referenced by JobDefinitions & SunSliceDefinitions; none wired into Vehicles (ArchivedModels.Ambulance contains hotel meshes).",
+      "renders": []
+    },
+    {
+      "id": "wpn_pt92",
+      "name": "PT92 9mm Sidearm",
+      "game": "Sun City RP",
+      "category": "Weapons & Melee",
+      "stage": "Imported in Studio",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Weapons.PT92",
+      "diskPath": "assets/weapons/pt92.manifest.json",
+      "notes": "Rigged & registered in Weapons/Registry, but has 0 PBR textures and temporary Fire/Reload audio (missing Empty/Equip SFX).",
+      "renders": []
+    },
+    {
+      "id": "wpn_ar_shotgun",
+      "name": "AR Rifle & Combat/Pump Shotguns",
+      "game": "Sun City RP",
+      "category": "Weapons & Melee",
+      "stage": "Imported in Studio",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Weapons.{AR,Shotgun}",
+      "diskPath": "",
+      "notes": "Meshes exist in Studio, but NOT registered in Shared/Weapons/Registry.luau; Pump Shotgun shares model with Combat Shotgun.",
+      "renders": []
+    },
+    {
+      "id": "wpn_smg",
+      "name": "SMG (Weapons/SMG)",
+      "game": "Sun City RP",
+      "category": "Weapons & Melee",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Weapons.SMG",
+      "diskPath": "",
+      "notes": "Defined in ItemDefinitions.luau; completely missing from Weapons, WeaponPreviews, and Weapons/Registry.",
+      "renders": []
+    },
+    {
+      "id": "wpn_sniper",
+      "name": "Sniper Rifle (Weapons/Sniper)",
+      "game": "Sun City RP",
+      "category": "Weapons & Melee",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Weapons.Sniper",
+      "diskPath": "",
+      "notes": "Defined in ItemDefinitions.luau; completely missing from Weapons, WeaponPreviews, and Weapons/Registry.",
+      "renders": []
+    },
+    {
+      "id": "wpn_railgun",
+      "name": "Railgun (Weapons/Railgun)",
+      "game": "Sun City RP",
+      "category": "Weapons & Melee",
+      "stage": "Missing / Unbuilt",
+      "priority": "P2 Medium",
+      "targetPath": "ServerStorage.Assets.Weapons.Railgun",
+      "diskPath": "",
+      "notes": "Defined in ItemDefinitions.luau; completely missing from Weapons, WeaponPreviews, and Weapons/Registry.",
+      "renders": []
+    },
+    {
+      "id": "wpn_tactical_baton",
+      "name": "Tactical Baton & Melee Audio/Tags",
+      "game": "Sun City RP",
+      "category": "Weapons & Melee",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Weapons.TacticalBaton",
+      "diskPath": "",
+      "notes": "TacticalBaton is 5 primitive Parts (0 meshes); all 3 melee tools have 0 sounds and 0 SunCityMeleeWeapon tags.",
+      "renders": []
+    },
+    {
+      "id": "item_holdable_consumables",
+      "name": "9 Holdable Consumable, ID & Contraband Tools",
+      "game": "Sun City RP",
+      "category": "Items & UI Icons",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ServerStorage.Assets.Consumables / Devices",
+      "diskPath": "",
+      "notes": "identification_card, energy_bar, bottled_water, greg_burger, iced_coffee, pepperoni_slice, coastal_taco, courier_package, stolen_electronics.",
+      "renders": []
+    },
+    {
+      "id": "item_2d_icons_drops",
+      "name": "31 Inventory 2D Icons + 11 Medical/Reloading World-Drop Meshes",
+      "game": "Sun City RP",
+      "category": "Items & UI Icons",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ItemDefinitions & ServerStorage.Assets",
+      "diskPath": "",
+      "notes": "All 31 items currently render text glyphs (BUR, H2O, BND) instead of 2D icons; medical & reloading items lack 3D props.",
+      "renders": []
+    },
+    {
+      "id": "world_job_hubs",
+      "name": "4 Career Hub Depots (Taxi, Sanitation, Mechanic, Logistics)",
+      "game": "Sun City RP",
+      "category": "Architecture & Venues",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.SunCityJobHubs",
+      "diskPath": "",
+      "notes": "[SHIPPED FBX rbxassetid://108134051307477 / 126398875882474 / 124280837392909 / 84240342039953 -> Workspace.SunCityJobHubs] All 4 career depots are currently 5-Part (0-mesh) graybox placeholders.",
+      "renders": []
+    },
+    {
+      "id": "world_property_interiors",
+      "name": "Property Residence Buildings, Streamed Interiors & 4 AllowedDecor Models",
+      "game": "Sun City RP",
+      "category": "Architecture & Venues",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.PropertyResidences & PropertyService",
+      "diskPath": "",
+      "notes": "PropertyResidences is 0m/407p grayboxes; PalmCoveVilla & CommercialKiosk unauthored; lamp, plant, chair, table decor needed.",
+      "renders": []
+    },
+    {
+      "id": "world_landmarks_31",
+      "name": "31 Graybox District Landmarks & Walkable Hospital Interior",
+      "game": "Sun City RP",
+      "category": "Architecture & Venues",
+      "stage": "Wired & Shipped",
+      "priority": "P1 High",
+      "targetPath": "Workspace.Map.Buildings.MiamiLandmarks",
+      "diskPath": "",
+      "notes": "[SHIPPED FBX rbxassetid://20_miami_fbx_landmarks -> Workspace.Map.Buildings.MiamiLandmarks] EclipseLounge, SunMart247, ViceBeachOceanPier, FerrisWheel, SunCityHall, ClubMalibu, Lighthouse, FlamingoTheatre, Hospital ER, etc. (0 meshes).",
+      "renders": []
+    },
+    {
+      "id": "dive_encyclopedia_icons",
+      "name": "93 Missing Encyclopedia Species Icons (Dive + Observatory)",
+      "game": "Dive",
+      "category": "Items & UI Icons",
+      "stage": "Missing / Unbuilt",
+      "priority": "P1 High",
+      "targetPath": "ReplicatedStorage.Assets.Encyclopedia",
+      "diskPath": "C:/Users/c0dec/OneDrive/Desktop/Dive/src/ReplicatedStorage/Assets/Encyclopedia",
+      "notes": "93 of 187 Vertebrates, Invertebrates, and Corals/Plants have empty or rbxassetid://0 Icon fields.",
+      "renders": []
+    },
+    {
+      "id": "dive_sea_scooter_snapper",
+      "name": "Sea Scooter DPV, Reef Snapper & 9 DiveGear Accessory Slots",
+      "game": "Dive",
+      "category": "Boats & Marine",
+      "stage": "Modeled on Disk",
+      "priority": "P1 High",
+      "targetPath": "ReplicatedStorage.Assets.Gear & FishModels",
+      "diskPath": "C:/Users/c0dec/OneDrive/Desktop/Design Model Output/",
+      "notes": "sea-scooter-dpv.glb and reef_snapper.blend exist in Design Model Output; need baking/rigging & wiring into DiveGear.",
+      "renders": []
+    }
+  ]
+}
