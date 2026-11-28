@@ -121,6 +121,7 @@
       <select id="areaFilter" class="filter-select"><option value="">All Areas / Categories</option></select>
       <select id="phaseFilter" class="filter-select"><option value="">All Phases / Stages</option></select>
       <select id="priorityFilter" class="filter-select"><option value="">All Priorities</option></select>
+      <select id="assigneeFilter" class="filter-select"><option value="">All Assignees</option></select>
       <div class="sync-pill"><span class="live-dot" id="liveDot"></span><span id="syncStamp">Live Cloud Sync</span></div>
     </section>
 
@@ -259,6 +260,12 @@
             <option value="Weather & World">Weather &amp; World</option>
             <option value="UI & SunOS">UI &amp; SunOS</option>
             <option value="Backend & Ops">Backend &amp; Ops</option>
+          </select>
+        </div>
+        <div class="field-box" id="newCardAssigneeWrap">
+          <label>Assignee</label>
+          <select id="newCardAssignee" class="filter-select">
+            <option value="">Unassigned</option>
           </select>
         </div>
       </div>

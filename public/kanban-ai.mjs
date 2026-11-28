@@ -65,21 +65,25 @@ const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const ASSET_URL_RE = /^($|https:\/\/.*|http:\/\/.*|\/.*|assets\/.*|\.\.?\/.*)$/;
 
 function printHelp() {
-  console.log(`Velumix Studio Kanban AI CLI (kanban-ai.mjs v2)
+  console.log(`Velumix Studio Kanban AI CLI (kanban-ai.mjs v2.1)
 
-AUTH & STATUS:
+AUTH, ROSTER & STATUS:
   whoami                                    Verify .kanban-ai.json session, UID, and live Firestore role
-  status                                    Summary of cards by column and 3D assets by stage
+  list-members                              List authorized workspace teammates (names, emails, UIDs, roles)
+  status                                    Summary of cards by column/assignee and 3D assets by stage
 
 KANBAN CARDS (items):
-  list-cards [--status S] [--game G] [--area A] [--phase P] [--priority P] [--search Q]
+  list-cards [--status S] [--assignee me|unassigned|<name>] [--game G] [--area A]
+             [--phase P] [--priority P] [--search Q]
   get-card <numberOrId>                     Full card JSON + indexed checklist items
-  create-card --title "..." [--body "..." | --body-file <path>] [--status "Ready"]
-              [--priority "P1 High"] [--area "Gameplay & Jobs"] [--phase "Vertical Slice"]
-              [--game "Sun City RP"] [--asset-stage "N/A (Code/QA)"] [--notes "..."]
+  create-card --title "..." [--assignee me|<name>] [--body "..." | --body-file <path>]
+              [--status "Ready"] [--priority "P1 High"] [--area "Gameplay & Jobs"]
+              [--phase "Vertical Slice"] [--game "Sun City RP"] [--asset-stage "N/A (Code/QA)"]
+  claim-card <numberOrId> [--force]         Assign card to you AND move to "In Progress" (refuses to steal without --force)
+  assign-card <numberOrId> <me|unassign|<member>>  Assign or unassign a card (resolves against live members)
   move-card <numberOrId> "<Status>"         Move card to: ${ALLOWED_STATUSES.join(" | ")}
-  update-card <numberOrId> [--title "..."] [--status S] [--priority P] [--area A]
-              [--phase P] [--game G] [--asset-stage S] [--state OPEN|CLOSED]
+  update-card <numberOrId> [--title "..."] [--status S] [--priority P] [--assignee me|unassign|<member>]
+              [--area A] [--phase P] [--game G] [--asset-stage S] [--state OPEN|CLOSED]
               [--body "..." | --body-file <path> | --append-body "..."]
               [--notes "..."] [--check 0,2] [--uncheck 1]
   delete-card <numberOrId> --confirm        Permanently delete a card (dry-run without --confirm)
@@ -387,6 +391,88 @@ function slugify(str) {
     .slice(0, 80) || `asset_${Date.now()}`;
 }
 
+function buildAssigneePatch(member) {
+  if (!member) {
+    return {
+      assignee: null,
+      assigneeUid: null,
+      assigneeName: null,
+      assigneeEmail: null,
+      assigneePhoto: null
+    };
+  }
+  const email = member.email && EMAIL_RE.test(member.email) ? member.email : null;
+  const name = (member.displayName || (email ? email.split("@")[0] : member.uid || "Member")).slice(0, 200);
+  const photo = member.photoURL && /^https?:\/\//.test(member.photoURL) ? member.photoURL : null;
+  return {
+    assignee: name,
+    assigneeUid: member.uid ? String(member.uid).slice(0, 128) : null,
+    assigneeName: name,
+    assigneeEmail: email,
+    assigneePhoto: photo
+  };
+}
+
+async function resolveAssigneePatch(cfg, token, jwt, rawTarget) {
+  const q = String(rawTarget ?? "").trim();
+  const ql = q.toLowerCase();
+  if (!q || ql === "none" || ql === "unassign" || ql === "unassigned" || ql === "clear" || ql === "null") {
+    return { member: null, patch: buildAssigneePatch(null) };
+  }
+
+  const members = await listCollection(cfg, token, "members");
+  const myUid = jwt.user_id || jwt.sub || "";
+  const myEmail = (jwt.email || cfg.email || "").toLowerCase();
+
+  if (ql === "me" || ql === "self") {
+    const found = members.find((m) => (m.uid || m._docId) === myUid || (myEmail && String(m.email || "").toLowerCase() === myEmail));
+    const me = found || {
+      uid: myUid,
+      email: jwt.email || cfg.email || "",
+      displayName: jwt.name || (myEmail ? myEmail.split("@")[0] : "Member"),
+      photoURL: jwt.picture || ""
+    };
+    return { member: { ...me, uid: me.uid || me._docId || myUid }, patch: buildAssigneePatch({ ...me, uid: me.uid || me._docId || myUid }) };
+  }
+
+  const exact = members.find(
+    (m) =>
+      (m.uid || m._docId) === q ||
+      String(m.email || "").toLowerCase() === ql ||
+      String(m.displayName || "").toLowerCase() === ql
+  );
+  if (exact) {
+    const normalized = { ...exact, uid: exact.uid || exact._docId };
+    return { member: normalized, patch: buildAssigneePatch(normalized) };
+  }
+
+  const partial = members.filter(
+    (m) =>
+      String(m.displayName || "").toLowerCase().includes(ql) ||
+      String(m.email || "").toLowerCase().includes(ql)
+  );
+  if (partial.length === 1) {
+    const normalized = { ...partial[0], uid: partial[0].uid || partial[0]._docId };
+    return { member: normalized, patch: buildAssigneePatch(normalized) };
+  }
+
+  const roster = members.map((m) => `${m.displayName || m.email} <${m.email || m._docId}> (${m.role})`).join(", ");
+  if (partial.length > 1) {
+    throw new Error(`Ambiguous assignee "${q}". Matches multiple members. Specify email or full name. Members: ${roster}`);
+  }
+  throw new Error(`Assignee "${q}" not found in workspace members. Use "me", "unassign", or one of: ${roster}`);
+}
+
+function cardAssignedToOther(card, myUid, myEmail) {
+  const uid = card.assigneeUid || "";
+  const email = String(card.assigneeEmail || "").toLowerCase();
+  const name = card.assigneeName || card.assignee || "";
+  if (!uid && !email && !name) return null;
+  if (myUid && uid && uid === myUid) return null;
+  if (myEmail && email && email === myEmail.toLowerCase()) return null;
+  return name || email || uid;
+}
+
 function parseFlags(argv) {
   const pos = [];
   const flags = {};
@@ -452,13 +538,33 @@ async function main() {
     return;
   }
 
+  if (cmd === "list-members") {
+    const myUid = jwt.user_id || jwt.sub || "";
+    const members = await listCollection(cfg, token, "members");
+    const rank = { owner: 0, editor: 1, viewer: 2 };
+    members.sort((a, b) => (rank[a.role] ?? 9) - (rank[b.role] ?? 9));
+    console.log(JSON.stringify(members.map((m) => ({
+      uid: m.uid || m._docId,
+      displayName: m.displayName || "",
+      email: m.email || "",
+      role: m.role || "viewer",
+      isMe: (m.uid || m._docId) === myUid
+    })), null, 2));
+    return;
+  }
+
   if (cmd === "status") {
     const [items, assets] = await Promise.all([
       listCollection(cfg, token, "items"),
       listCollection(cfg, token, "assets")
     ]);
     const byCol = {};
-    for (const i of items) byCol[i.status] = (byCol[i.status] || 0) + 1;
+    const byAssignee = {};
+    for (const i of items) {
+      byCol[i.status] = (byCol[i.status] || 0) + 1;
+      const who = i.assigneeName || i.assignee || i.assigneeEmail || "Unassigned";
+      byAssignee[who] = (byAssignee[who] || 0) + 1;
+    }
     const byStage = {};
     for (const a of assets) byStage[a.stage] = (byStage[a.stage] || 0) + 1;
     console.log(JSON.stringify({
@@ -466,6 +572,7 @@ async function main() {
       signedInAs: jwt.email || cfg.email,
       totalCards: items.length,
       cardsByColumn: byCol,
+      cardsByAssignee: byAssignee,
       totalAssets: assets.length,
       miamiDesignsCount: assets.filter((a) => a.designSpec).length,
       assetsByStage: byStage
@@ -480,6 +587,23 @@ async function main() {
       const targetStatus = canonicalEnum(flags.status, ALLOWED_STATUSES, "status");
       items = items.filter((i) => i.status === targetStatus);
     }
+    if (flags.assignee) {
+      const aq = String(flags.assignee).trim().toLowerCase();
+      const myUid = jwt.user_id || jwt.sub || "";
+      const myEmail = (jwt.email || cfg.email || "").toLowerCase();
+      if (aq === "me" || aq === "self") {
+        items = items.filter((i) =>
+          (myUid && i.assigneeUid === myUid) ||
+          (myEmail && String(i.assigneeEmail || "").toLowerCase() === myEmail)
+        );
+      } else if (aq === "unassigned" || aq === "none") {
+        items = items.filter((i) => !i.assigneeUid && !i.assigneeName && !i.assignee && !i.assigneeEmail);
+      } else {
+        items = items.filter((i) =>
+          `${i.assigneeName || ""} ${i.assignee || ""} ${i.assigneeEmail || ""} ${i.assigneeUid || ""}`.toLowerCase().includes(aq)
+        );
+      }
+    }
     if (flags.game) items = items.filter((i) => (i.game || "").toLowerCase() === String(flags.game).toLowerCase());
     if (flags.area) items = items.filter((i) => (i.area || "").toLowerCase().includes(String(flags.area).toLowerCase()));
     if (flags.phase) items = items.filter((i) => (i.phase || "").toLowerCase().includes(String(flags.phase).toLowerCase()));
@@ -489,7 +613,7 @@ async function main() {
     }
     if (flags.search) {
       const q = String(flags.search).toLowerCase();
-      items = items.filter((i) => `${i.id || ""} ${i.title || ""} ${i.body || ""} ${i.area || ""}`.toLowerCase().includes(q));
+      items = items.filter((i) => `${i.id || ""} ${i.title || ""} ${i.body || ""} ${i.area || ""} ${i.assigneeName || ""} ${i.assigneeEmail || ""}`.toLowerCase().includes(q));
     }
     if (flags.limit) items = items.slice(0, Math.max(1, Number(flags.limit) || 50));
     console.log(JSON.stringify(items.map((i) => ({
@@ -498,12 +622,75 @@ async function main() {
       docId: i._docId,
       status: i.status,
       priority: i.priority,
+      assignee: i.assigneeName || i.assignee || null,
+      assigneeEmail: i.assigneeEmail || null,
       area: i.area,
       phase: i.phase,
       game: i.game,
       assetStage: i.assetStage,
       title: i.title
     })), null, 2));
+    return;
+  }
+
+  if (cmd === "assign-card") {
+    const target = String(pos[0] || "").trim();
+    const who = pos[1] ?? flags.to ?? flags.assignee;
+    if (!target || who === undefined) {
+      throw new Error('Usage: node kanban-ai.mjs assign-card <numberOrId> <me|unassign|nameOrEmailOrUid>');
+    }
+    const items = await listCollection(cfg, token, "items");
+    const found = findCard(items, target);
+    const resolved = await resolveAssigneePatch(cfg, token, jwt, who);
+    const patch = stampAudit({ ...resolved.patch }, cfg, jwt);
+    const { clean } = sanitizeFields(patch, ALLOWED_ITEM_FIELDS);
+    const updated = await patchDoc(cfg, token, "items", found._docId, clean);
+    console.log(JSON.stringify({
+      ok: true,
+      id: updated.id || updated._docId,
+      docId: updated._docId,
+      title: updated.title,
+      status: updated.status,
+      assignee: updated.assigneeName || updated.assignee || null,
+      assigneeEmail: updated.assigneeEmail || null
+    }, null, 2));
+    return;
+  }
+
+  if (cmd === "claim-card") {
+    const target = String(pos[0] || "").trim();
+    if (!target) throw new Error("Usage: node kanban-ai.mjs claim-card <numberOrId> [--force]");
+    const items = await listCollection(cfg, token, "items");
+    const found = findCard(items, target);
+    const myUid = jwt.user_id || jwt.sub || "";
+    const myEmail = jwt.email || cfg.email || "";
+    const otherOwner = cardAssignedToOther(found, myUid, myEmail);
+    if (otherOwner && !flags.force) {
+      console.log(JSON.stringify({
+        ok: false,
+        alreadyAssigned: true,
+        id: found.id || found._docId,
+        title: found.title,
+        assignedTo: otherOwner,
+        assigneeEmail: found.assigneeEmail || null,
+        message: `Card is already assigned to ${otherOwner}. Coordinate with them before taking over, or re-run with --force.`
+      }, null, 2));
+      process.exit(2);
+    }
+    const resolved = await resolveAssigneePatch(cfg, token, jwt, "me");
+    const patch = stampAudit({ ...resolved.patch, status: "In Progress" }, cfg, jwt);
+    const { clean } = sanitizeFields(patch, ALLOWED_ITEM_FIELDS);
+    const updated = await patchDoc(cfg, token, "items", found._docId, clean);
+    console.log(JSON.stringify({
+      ok: true,
+      claimed: true,
+      id: updated.id || updated._docId,
+      docId: updated._docId,
+      title: updated.title,
+      status: updated.status,
+      assignee: updated.assigneeName || updated.assignee || null,
+      assigneeEmail: updated.assigneeEmail || null
+    }, null, 2));
     return;
   }
 
@@ -544,6 +731,10 @@ async function main() {
     if (flags["asset-stage"] !== undefined) patch.assetStage = String(flags["asset-stage"]).trim();
     if (flags.state !== undefined) patch.state = canonicalEnum(flags.state, ALLOWED_STATES, "state");
     if (flags.notes !== undefined) patch.notes = String(flags.notes);
+    if (flags.assignee !== undefined) {
+      const resolved = await resolveAssigneePatch(cfg, token, jwt, flags.assignee);
+      Object.assign(patch, resolved.patch);
+    }
 
     let nextBody = found.body || "";
     let bodyChanged = false;
@@ -571,7 +762,7 @@ async function main() {
     }
 
     if (Object.keys(patch).length === 0) {
-      throw new Error("No update fields provided. Pass --status, --title, --priority, --area, --phase, --game, --asset-stage, --state, --body, --body-file, --append-body, --notes, --check, or --uncheck.");
+      throw new Error("No update fields provided. Pass --status, --title, --priority, --assignee, --area, --phase, --game, --asset-stage, --state, --body, --body-file, --append-body, --notes, --check, or --uncheck.");
     }
 
     stampAudit(patch, cfg, jwt);
@@ -583,6 +774,7 @@ async function main() {
       docId: updated._docId,
       status: updated.status,
       priority: updated.priority,
+      assignee: updated.assigneeName || updated.assignee || null,
       title: updated.title,
       updatedFields: Object.keys(clean)
     }, null, 2));
@@ -604,6 +796,10 @@ async function main() {
     const bodyText = flags["body-file"] ? readTextFileArg(String(flags["body-file"])) : String(flags.body || "");
     if (bodyText.length > 50000) throw new Error("Card body exceeds 50,000 character limit.");
 
+    const assigneeResolved = flags.assignee !== undefined
+      ? await resolveAssigneePatch(cfg, token, jwt, flags.assignee)
+      : null;
+
     const payload = stampAudit({
       id: `${repo}#${nextNum}`,
       repo,
@@ -618,6 +814,7 @@ async function main() {
       game,
       assetStage: String(flags["asset-stage"] || "N/A (Code/QA)").trim(),
       notes: flags.notes !== undefined ? String(flags.notes) : undefined,
+      ...(assigneeResolved ? assigneeResolved.patch : {}),
       isCustom: true,
       source: "kanban-ai"
     }, cfg, jwt);
@@ -631,6 +828,7 @@ async function main() {
       docId: created._docId,
       status: created.status,
       priority: created.priority,
+      assignee: created.assigneeName || created.assignee || null,
       title: created.title
     }, null, 2));
     return;

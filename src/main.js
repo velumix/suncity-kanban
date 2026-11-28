@@ -57,6 +57,7 @@ let currentView = "kanban";
 let boardMeta = { columns: DEFAULT_COLUMNS, stages: DEFAULT_STAGES, metrics: {}, fieldOptions: {} };
 let itemsMap = new Map();
 let assetsMap = new Map();
+let membersMap = new Map();
 let activeIssue = null;
 let activeAsset = null;
 let unsubscribers = [];
@@ -265,6 +266,19 @@ function startRealtimeListeners() {
       renderAll();
     })
   );
+
+  unsubscribers.push(
+    onSnapshot(collection(db, "workspaces", WORKSPACE_ID, "members"), (snap) => {
+      membersMap.clear();
+      snap.forEach((d) => {
+        const val = d.data();
+        membersMap.set(d.id, { ...val, uid: val.uid || d.id });
+      });
+      populateFilters();
+      populateNewCardAssignees();
+      renderAll();
+    }, () => { /* ignore if rules disallow list */ })
+  );
 }
 
 async function patchItemInCloud(item, patch) {
@@ -378,13 +392,72 @@ function sortedAssets() {
   return [...assetsMap.values()].sort((a, b) => (Number(a.order) ?? 999) - (Number(b.order) ?? 999));
 }
 
+function sortedMembers() {
+  const rank = { owner: 0, editor: 1, viewer: 2 };
+  return [...membersMap.values()].sort((a, b) => {
+    const r = (rank[a.role] ?? 9) - (rank[b.role] ?? 9);
+    if (r !== 0) return r;
+    return String(a.displayName || a.email || "").localeCompare(String(b.displayName || b.email || ""));
+  });
+}
+
+function buildAssigneePatch(member) {
+  if (!member) {
+    return {
+      assignee: null,
+      assigneeUid: null,
+      assigneeName: null,
+      assigneeEmail: null,
+      assigneePhoto: null
+    };
+  }
+  const name = member.displayName || (member.email ? member.email.split("@")[0] : member.uid);
+  return {
+    assignee: name,
+    assigneeUid: member.uid || null,
+    assigneeName: name,
+    assigneeEmail: member.email || null,
+    assigneePhoto: member.photoURL || null
+  };
+}
+
+function resolveItemAssignee(item) {
+  const uid = item.assigneeUid || "";
+  const live = uid ? membersMap.get(uid) : null;
+  const name = live?.displayName || item.assigneeName || item.assignee || (item.assigneeEmail ? item.assigneeEmail.split("@")[0] : "");
+  const email = live?.email || item.assigneeEmail || "";
+  const photo = live?.photoURL || item.assigneePhoto || "";
+  if (!uid && !name && !email) return null;
+  const isMe = Boolean(
+    currentUser && (
+      (uid && uid === currentUser.uid) ||
+      (email && currentUser.email && email.toLowerCase() === currentUser.email.toLowerCase())
+    )
+  );
+  return { uid, name: name || email, email, photo, isMe };
+}
+
+function populateNewCardAssignees() {
+  const sel = document.getElementById("newCardAssignee");
+  if (!sel) return;
+  const prev = sel.value;
+  const members = sortedMembers();
+  sel.innerHTML = `<option value="">Unassigned</option>` + members.map((m) => {
+    const label = m.displayName ? `${m.displayName} (${m.role})` : `${m.email} (${m.role})`;
+    return `<option value="${escapeHtml(m.uid)}">${escapeHtml(label)}</option>`;
+  }).join("");
+  if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+}
+
 function populateFilters() {
   const areaEl = document.getElementById("areaFilter");
   const phaseEl = document.getElementById("phaseFilter");
   const prioEl = document.getElementById("priorityFilter");
+  const assEl = document.getElementById("assigneeFilter");
   const prevArea = areaEl.value;
   const prevPhase = phaseEl.value;
   const prevPrio = prioEl.value;
+  const prevAss = assEl.value;
 
   if (currentView === "kanban") {
     const items = sortedItems();
@@ -394,6 +467,15 @@ function populateFilters() {
     areaEl.innerHTML = `<option value="">All Areas</option>` + areas.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
     phaseEl.innerHTML = `<option value="">All Phases</option>` + phases.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
     prioEl.innerHTML = `<option value="">All Priorities</option>` + prios.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+
+    const members = sortedMembers();
+    assEl.style.display = "inline-block";
+    assEl.innerHTML = [
+      `<option value="">All Assignees</option>`,
+      `<option value="__me__">Assigned to Me</option>`,
+      `<option value="__unassigned__">Unassigned</option>`,
+      ...members.map((m) => `<option value="${escapeHtml(m.uid)}">${escapeHtml(m.displayName || m.email)}</option>`)
+    ].join("");
   } else {
     const assets = sortedAssets();
     const cats = [...new Set(assets.map((a) => a.category).filter(Boolean))].sort();
@@ -402,11 +484,13 @@ function populateFilters() {
     areaEl.innerHTML = `<option value="">All Categories</option>` + cats.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
     phaseEl.innerHTML = `<option value="">All Asset Stages</option>` + stages.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
     prioEl.innerHTML = `<option value="">All Priorities</option>` + prios.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+    assEl.style.display = "none";
   }
 
   if ([...areaEl.options].some((o) => o.value === prevArea)) areaEl.value = prevArea;
   if ([...phaseEl.options].some((o) => o.value === prevPhase)) phaseEl.value = prevPhase;
   if ([...prioEl.options].some((o) => o.value === prevPrio)) prioEl.value = prevPrio;
+  if ([...assEl.options].some((o) => o.value === prevAss)) assEl.value = prevAss;
 }
 
 function renderKpis() {
@@ -489,14 +573,26 @@ function getFilteredIssues() {
   const area = document.getElementById("areaFilter").value;
   const phase = document.getElementById("phaseFilter").value;
   const prio = document.getElementById("priorityFilter").value;
+  const ass = document.getElementById("assigneeFilter").value;
   return sortedItems().filter((item) => {
     const itemGame = item.game || "Sun City RP";
     if (game && itemGame !== game) return false;
     if (area && item.area !== area) return false;
     if (phase && item.phase !== phase) return false;
     if (prio && item.priority !== prio) return false;
+    const assigned = resolveItemAssignee(item);
+    if (ass === "__me__") {
+      if (!assigned?.isMe) return false;
+    } else if (ass === "__unassigned__") {
+      if (assigned) return false;
+    } else if (ass) {
+      const targetMem = membersMap.get(ass);
+      const matchUid = assigned?.uid && assigned.uid === ass;
+      const matchEmail = targetMem?.email && assigned?.email && assigned.email.toLowerCase() === targetMem.email.toLowerCase();
+      if (!matchUid && !matchEmail) return false;
+    }
     if (q) {
-      const hay = `#${item.number} ${item.title} ${item.body} ${item.area} ${item.phase} ${itemGame} ${item.assetStage || ""}`.toLowerCase();
+      const hay = `#${item.number} ${item.title} ${item.body} ${item.area} ${item.phase} ${itemGame} ${item.assetStage || ""} ${assigned?.name || ""} ${assigned?.email || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -596,6 +692,15 @@ function renderKanbanBoard() {
         const stageChip = item.assetStage && item.assetStage !== "N/A (Code/QA)"
           ? `<span class="chip chip-stage">${escapeHtml(item.assetStage)}</span>`
           : "";
+        const assigned = resolveItemAssignee(item);
+        const assigneeHtml = assigned
+          ? `<span class="assignee-pill ${assigned.isMe ? "is-me" : ""}" title="${escapeHtml(assigned.email || assigned.name)}">
+              ${assigned.photo
+                ? `<img class="assignee-avatar" src="${escapeHtml(assigned.photo)}" alt="" />`
+                : `<span class="assignee-avatar">${escapeHtml(assigned.name.slice(0, 1).toUpperCase())}</span>`}
+              <span>${escapeHtml(assigned.name)}${assigned.isMe ? " (You)" : ""}</span>
+            </span>`
+          : `<span class="assignee-unassigned">Unassigned</span>`;
 
         cardEl.innerHTML = `
           ${cover ? `<div class="card-thumb"><img src="${escapeHtml(cover)}" loading="lazy" alt="" /></div>` : ""}
@@ -615,6 +720,7 @@ function renderKanbanBoard() {
             <span class="chip chip-area">${escapeHtml(item.area)}</span>
             ${stageChip}
           </div>
+          <div class="card-assignee-row">${assigneeHtml}</div>
         `;
         wrap.appendChild(cardEl);
       }
@@ -912,10 +1018,33 @@ function openIssueModal(item) {
   const areaOpts = fo.area || ["Water & Boats", "Gameplay & Jobs", "Weather & World", "UI & SunOS", "Backend & Ops", "QA & Release"];
   const stageOpts = fo.assetStage || ["N/A (Code/QA)", ...DEFAULT_STAGES.map((s) => s.id)];
 
+  const members = sortedMembers();
+  const currentAss = resolveItemAssignee(item);
+  const dis = canEditBoard() ? "" : "disabled";
+  const currentAssUid = currentAss?.uid || "";
+  const extraLegacyOption = currentAss && !members.some((m) => m.uid === currentAssUid)
+    ? `<option value="__legacy__" selected>${escapeHtml(currentAss.name)}</option>`
+    : "";
+  const assigneeSelectHtml = `
+    <div class="assignee-inline-controls">
+      <select id="issAssigneeSel" class="filter-select" style="width:100%;" ${dis}>
+        <option value="" ${!currentAss ? "selected" : ""}>Unassigned</option>
+        ${extraLegacyOption}
+        ${members.map((m) => {
+          const sel = (currentAssUid && m.uid === currentAssUid) || (!currentAssUid && currentAss?.email && m.email && m.email.toLowerCase() === currentAss.email.toLowerCase());
+          const label = m.displayName ? `${m.displayName}${m.uid === currentUser?.uid ? " (You)" : ""}` : m.email;
+          return `<option value="${escapeHtml(m.uid)}" ${sel ? "selected" : ""}>${escapeHtml(label)}</option>`;
+        }).join("")}
+      </select>
+      ${canEditBoard() ? `<button class="btn btn-mint" id="assignToMeBtn" type="button" style="padding:6px 10px;font-size:11px;white-space:nowrap;">${currentAss?.isMe ? "Unassign" : "Assign Me"}</button>` : ""}
+    </div>
+  `;
+
   const grid = document.getElementById("issueFieldGrid");
   grid.innerHTML = `
     <div class="field-box"><label>Column Status</label>${buildSelectHtml("issStatusSel", statusOpts, item.status)}</div>
     <div class="field-box"><label>Priority</label>${buildSelectHtml("issPrioSel", prioOpts, item.priority)}</div>
+    <div class="field-box"><label>Assignee</label>${assigneeSelectHtml}</div>
     <div class="field-box"><label>Game</label>${buildSelectHtml("issGameSel", gameOpts, item.game || "Sun City RP")}</div>
     <div class="field-box"><label>Area</label>${buildSelectHtml("issAreaSel", areaOpts, item.area)}</div>
     <div class="field-box"><label>Asset Stage</label>${buildSelectHtml("issStageSel", stageOpts, item.assetStage || "N/A (Code/QA)")}</div>
@@ -924,6 +1053,31 @@ function openIssueModal(item) {
   if (canEditBoard()) {
     grid.querySelector("#issStatusSel").addEventListener("change", (e) => patchItemInCloud(item, { status: e.target.value }));
     grid.querySelector("#issPrioSel").addEventListener("change", (e) => patchItemInCloud(item, { priority: e.target.value }));
+    grid.querySelector("#issAssigneeSel").addEventListener("change", async (e) => {
+      const uid = e.target.value;
+      if (uid === "__legacy__") return;
+      const member = uid ? membersMap.get(uid) : null;
+      await patchItemInCloud(item, buildAssigneePatch(member));
+      openIssueModal(item);
+    });
+    const assignMeBtn = grid.querySelector("#assignToMeBtn");
+    if (assignMeBtn) {
+      assignMeBtn.addEventListener("click", async () => {
+        const assignedNow = resolveItemAssignee(item);
+        if (assignedNow?.isMe) {
+          await patchItemInCloud(item, buildAssigneePatch(null));
+        } else {
+          const me = membersMap.get(currentUser.uid) || {
+            uid: currentUser.uid,
+            displayName: currentUser.displayName || currentUser.email?.split("@")[0] || "Member",
+            email: currentUser.email || "",
+            photoURL: currentUser.photoURL || ""
+          };
+          await patchItemInCloud(item, buildAssigneePatch(me));
+        }
+        openIssueModal(item);
+      });
+    }
     grid.querySelector("#issGameSel").addEventListener("change", (e) => patchItemInCloud(item, { game: e.target.value }));
     grid.querySelector("#issAreaSel").addEventListener("change", (e) => patchItemInCloud(item, { area: e.target.value }));
     grid.querySelector("#issStageSel").addEventListener("change", (e) => patchItemInCloud(item, { assetStage: e.target.value }));
@@ -1211,7 +1365,7 @@ function wireUiEvents() {
     });
   });
 
-  ["searchInput", "gameFilter", "areaFilter", "phaseFilter", "priorityFilter"].forEach((id) => {
+  ["searchInput", "gameFilter", "areaFilter", "phaseFilter", "priorityFilter", "assigneeFilter"].forEach((id) => {
     document.getElementById(id).addEventListener("input", renderAll);
     document.getElementById(id).addEventListener("change", renderAll);
   });
@@ -1298,9 +1452,17 @@ function wireUiEvents() {
     }
   });
 
+  document.getElementById("newCardKind").addEventListener("change", (e) => {
+    document.getElementById("newCardAssigneeWrap").style.display = e.target.value === "issue" ? "flex" : "none";
+  });
+
   document.getElementById("newCardBtn").addEventListener("click", () => {
     if (!canEditBoard()) { showToast("Viewer role is read-only."); return; }
-    document.getElementById("newCardKind").value = currentView === "kanban" ? "issue" : "asset";
+    const kind = currentView === "kanban" ? "issue" : "asset";
+    document.getElementById("newCardKind").value = kind;
+    document.getElementById("newCardAssigneeWrap").style.display = kind === "issue" ? "flex" : "none";
+    populateNewCardAssignees();
+    document.getElementById("newCardAssignee").value = "";
     document.getElementById("newCardTitle").value = "";
     document.getElementById("newCardBody").value = "";
     document.getElementById("newCardStatusMsg").textContent = "";
@@ -1313,6 +1475,7 @@ function wireUiEvents() {
     const game = document.getElementById("newCardGame").value;
     const priority = document.getElementById("newCardPriority").value;
     const area = document.getElementById("newCardArea").value;
+    const assigneeUid = document.getElementById("newCardAssignee").value;
     const title = document.getElementById("newCardTitle").value.trim();
     const body = document.getElementById("newCardBody").value.trim();
     const statusMsg = document.getElementById("newCardStatusMsg");
@@ -1320,11 +1483,15 @@ function wireUiEvents() {
 
     try {
       if (kind === "issue") {
-        const nextNum = Math.max(38, ...sortedItems().map((i) => Number(i.number) || 0)) + 1;
-        const id = `velumix__SunCityRP#${nextNum}`;
+        const repo = game === "Dive" ? "velumix/Dive" : "velumix/SunCityRP";
+        const repoItems = sortedItems().filter((i) => (i.repo || "velumix/SunCityRP") === repo);
+        const baseMin = repo === "velumix/SunCityRP" ? 38 : 1;
+        const nextNum = Math.max(baseMin, ...repoItems.map((i) => Number(i.number) || 0)) + 1;
+        const id = `${repo.replace(/\//g, "__")}#${nextNum}`;
+        const assigneeMember = assigneeUid ? membersMap.get(assigneeUid) : null;
         await setDoc(doc(db, "workspaces", WORKSPACE_ID, "items", id), {
-          id: `velumix/SunCityRP#${nextNum}`,
-          repo: game === "Dive" ? "velumix/Dive" : "velumix/SunCityRP",
+          id: `${repo}#${nextNum}`,
+          repo,
           number: nextNum,
           title,
           body,
@@ -1334,7 +1501,8 @@ function wireUiEvents() {
           area,
           phase: "Vertical Slice",
           game,
-          assetStage: "Designed in Kanban",
+          assetStage: "N/A (Code/QA)",
+          ...buildAssigneePatch(assigneeMember),
           updatedAt: new Date().toISOString()
         });
       } else {
@@ -1379,13 +1547,18 @@ function wireUiEvents() {
       "2. Save `.kanban-ai.json` in the workspace root (or `~/.kanban-ai.json`) and NEVER commit it to Git.",
       "3. Verify your session and live role first:",
       "   node kanban-ai.mjs whoami",
-      "4. Core guardrailed commands (NEVER invent custom statuses/stages or bypass the CLI):",
+      "4. Core guardrailed commands (NEVER invent custom statuses/stages or steal a teammate's assigned card):",
+      "   node kanban-ai.mjs list-members",
       "   node kanban-ai.mjs status",
-      "   node kanban-ai.mjs list-cards --status \"Ready\"",
+      "   node kanban-ai.mjs list-cards --assignee me",
+      "   node kanban-ai.mjs list-cards --assignee unassigned --status \"Ready\"",
       "   node kanban-ai.mjs get-card 38",
+      "   node kanban-ai.mjs claim-card 38",
+      "   node kanban-ai.mjs assign-card 38 nightmare",
+      "   node kanban-ai.mjs assign-card 38 unassign",
       "   node kanban-ai.mjs move-card 38 \"In Progress\"",
       "   node kanban-ai.mjs update-card 38 --check 0 --append-body \"- [x] Verified in Studio\"",
-      "   node kanban-ai.mjs create-card --title \"...\" --area \"Miami Architecture\" --priority \"P1 High\"",
+      "   node kanban-ai.mjs create-card --title \"...\" --assignee me --area \"Miami Architecture\" --priority \"P1 High\"",
       "   node kanban-ai.mjs delete-card <id> --confirm",
       "   node kanban-ai.mjs list-assets --stage \"Modeled on Disk\"",
       "   node kanban-ai.mjs get-asset coastal_trauma_hospital",
