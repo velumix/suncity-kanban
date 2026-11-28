@@ -1044,7 +1044,7 @@ function openIssueModal(item) {
   grid.innerHTML = `
     <div class="field-box"><label>Column Status</label>${buildSelectHtml("issStatusSel", statusOpts, item.status)}</div>
     <div class="field-box"><label>Priority</label>${buildSelectHtml("issPrioSel", prioOpts, item.priority)}</div>
-    <div class="field-box"><label>Assignee</label>${assigneeSelectHtml}</div>
+    <div class="field-box field-wide"><label>Assignee</label>${assigneeSelectHtml}</div>
     <div class="field-box"><label>Game</label>${buildSelectHtml("issGameSel", gameOpts, item.game || "Sun City RP")}</div>
     <div class="field-box"><label>Area</label>${buildSelectHtml("issAreaSel", areaOpts, item.area)}</div>
     <div class="field-box"><label>Asset Stage</label>${buildSelectHtml("issStageSel", stageOpts, item.assetStage || "N/A (Code/QA)")}</div>
